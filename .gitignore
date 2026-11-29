@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+outputs/
+data/raw/
+data/synthetic_stress/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db
+
+
+implementation_guide.md
+*Implementation_plan.md
+/Implementations

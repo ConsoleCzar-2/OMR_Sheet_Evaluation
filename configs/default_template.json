@@ -1,0 +1,83 @@
+{
+  "name": "default_standard_omr_20q",
+  "description": "Canonical 20-question 4-option OMR sheet with 4 corner fiducials, 4-digit embedded code bubble grid (plus optional QR box), and 4 booklet set bubbles (A-D).",
+  "canonical_width": 1600,
+  "canonical_height": 2200,
+  "fiducials": {
+    "enabled": true,
+    "expected_corners": 4,
+    "quadrant_search_fraction": 0.2,
+    "min_area_ratio": 0.00015,
+    "max_area_ratio": 0.015,
+    "aspect_ratio_min": 0.6,
+    "aspect_ratio_max": 1.6,
+    "fallback_to_page_contour": true,
+    "fallback_to_hough_deskew": true
+  },
+  "code_region": {
+    "enabled": true,
+    "mode": "auto",
+    "box": {
+      "x": 0.09,
+      "y": 0.14,
+      "w": 0.24,
+      "h": 0.26
+    },
+    "qr_box": {
+      "x": 0.68,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.16
+    },
+    "num_columns": 4,
+    "rows_per_column": 10,
+    "alphabet": "0123456789",
+    "column_major": true,
+    "bubble_radius_ratio": 0.013,
+    "code_prefix": "C"
+  },
+  "set_region": {
+    "enabled": true,
+    "source": "bubble",
+    "box": {
+      "x": 0.40,
+      "y": 0.14,
+      "w": 0.22,
+      "h": 0.06
+    },
+    "sets": ["A", "B", "C", "D"],
+    "default_set": "A",
+    "bubble_radius_ratio": 0.013,
+    "orientation": "horizontal"
+  },
+  "question_blocks": [
+    {
+      "name": "Block_Q1_Q10",
+      "start_question": 1,
+      "num_questions": 10,
+      "options": ["A", "B", "C", "D"],
+      "box": {
+        "x": 0.12,
+        "y": 0.45,
+        "w": 0.34,
+        "h": 0.45
+      },
+      "bubble_radius_ratio": 0.014,
+      "orientation": "row_per_question"
+    },
+    {
+      "name": "Block_Q11_Q20",
+      "start_question": 11,
+      "num_questions": 10,
+      "options": ["A", "B", "C", "D"],
+      "box": {
+        "x": 0.54,
+        "y": 0.45,
+        "w": 0.34,
+        "h": 0.45
+      },
+      "bubble_radius_ratio": 0.014,
+      "orientation": "row_per_question"
+    }
+  ]
+}

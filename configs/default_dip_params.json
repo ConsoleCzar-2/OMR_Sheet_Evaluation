@@ -1,0 +1,23 @@
+{
+  "denoise_method": "gaussian",
+  "denoise_ksize": 3,
+  "illumination_norm": true,
+  "illumination_kernel_factor": 2.8,
+  "apply_clahe": false,
+  "clahe_clip_limit": 2.0,
+  "adaptive_method": "gaussian",
+  "adaptive_block_size": 31,
+  "adaptive_c": 10.0,
+  "inner_mask_shrink": 0.72,
+  "annulus_inner_ratio": 1.15,
+  "annulus_outer_ratio": 1.45,
+  "weight_fill_ratio": 0.65,
+  "weight_intensity_drop": 0.35,
+  "t_low": 0.18,
+  "t_mid": 0.30,
+  "t_high": 0.42,
+  "delta_margin": 0.12,
+  "delta_faint": 0.10,
+  "enable_hybrid_refinement": true,
+  "refinement_max_shift_ratio": 0.25
+}

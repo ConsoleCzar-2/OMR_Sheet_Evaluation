@@ -1,0 +1,43 @@
+{
+  "description": "Configurable marking scheme supporting positive, negative, multi-mark, and bonus rules.",
+  "properties": {
+    "correct_marks": {
+      "default": 4.0,
+      "title": "Correct Marks",
+      "type": "number"
+    },
+    "negative_marks": {
+      "default": -1.0,
+      "description": "Signed score adjustment for wrong answers (must be <= 0.0).",
+      "maximum": 0.0,
+      "title": "Negative Marks",
+      "type": "number"
+    },
+    "unattempted_marks": {
+      "default": 0.0,
+      "title": "Unattempted Marks",
+      "type": "number"
+    },
+    "multi_marked_marks": {
+      "default": 0.0,
+      "title": "Multi Marked Marks",
+      "type": "number"
+    },
+    "dropped_policy": {
+      "default": "award_all",
+      "enum": [
+        "award_all",
+        "ignore"
+      ],
+      "title": "Dropped Policy",
+      "type": "string"
+    },
+    "bonus_marks": {
+      "default": 4.0,
+      "title": "Bonus Marks",
+      "type": "number"
+    }
+  },
+  "title": "ScoringConfig",
+  "type": "object"
+}

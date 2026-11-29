@@ -1,0 +1,57 @@
+{
+  "name": "omrchecker_sample4_11q",
+  "description": "Template mapped from Udayraj123/OMRChecker samples/sample4 (11 MCQ questions, 4 options).",
+  "canonical_width": 1189,
+  "canonical_height": 1682,
+  "fiducials": {
+    "enabled": false,
+    "expected_corners": 4,
+    "quadrant_search_fraction": 0.22,
+    "min_area_ratio": 0.0001,
+    "max_area_ratio": 0.02,
+    "aspect_ratio_min": 0.5,
+    "aspect_ratio_max": 2.0,
+    "fallback_to_page_contour": true,
+    "fallback_to_hough_deskew": true
+  },
+  "code_region": {
+    "enabled": false,
+    "mode": "qr",
+    "box": {
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.2,
+      "h": 0.1
+    },
+    "num_columns": 4,
+    "rows_per_column": 10,
+    "alphabet": "0123456789",
+    "column_major": true,
+    "bubble_radius_ratio": 0.012,
+    "code_prefix": ""
+  },
+  "set_region": {
+    "enabled": false,
+    "source": "default",
+    "sets": ["A", "B", "C", "D"],
+    "default_set": "A",
+    "bubble_radius_ratio": 0.012,
+    "orientation": "horizontal"
+  },
+  "question_blocks": [
+    {
+      "name": "MCQBlock1",
+      "start_question": 1,
+      "num_questions": 11,
+      "options": ["A", "B", "C", "D"],
+      "box": {
+        "x": 0.112,
+        "y": 0.406,
+        "w": 0.266,
+        "h": 0.405
+      },
+      "bubble_radius_ratio": 0.013,
+      "orientation": "row_per_question"
+    }
+  ]
+}

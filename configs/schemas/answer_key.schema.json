@@ -1,0 +1,45 @@
+{
+  "description": "Multi-set answer key (defaults to 4 sets: A, B, C, D) plus dropped/bonus overrides.",
+  "properties": {
+    "name": {
+      "default": "Default 4-Set Answer Key",
+      "title": "Name",
+      "type": "string"
+    },
+    "default_set": {
+      "default": "A",
+      "title": "Default Set",
+      "type": "string"
+    },
+    "sets": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "minProperties": 1,
+      "title": "Sets",
+      "type": "object"
+    },
+    "dropped_questions": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Dropped Questions",
+      "type": "array"
+    },
+    "bonus_questions": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Bonus Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sets"
+  ],
+  "title": "AnswerKeyConfig",
+  "type": "object"
+}

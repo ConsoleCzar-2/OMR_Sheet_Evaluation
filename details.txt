@@ -1,0 +1,11 @@
+assignment
+OMR SHEET EVALUATION METHOD 
+ABHIK MUKHERJEE
+•
+Nov 2 (Edited Nov 2)
+20 points
+|
+Due Nov 30, 11:59 PM
+Design an image processing system that takes a scanned OMR sheet as input and uses a supplied answer key to evaluate the candidate whose rollno is mapped to the code embedded in the sheet. Use any available dataset of scanned OMR. 
+
+Report on the assumptions, algorithm implemented, performance analysis.

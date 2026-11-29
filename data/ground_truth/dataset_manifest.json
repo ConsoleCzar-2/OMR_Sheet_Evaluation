@@ -1,0 +1,298 @@
+{
+  "sources": {
+    "omrchecker": {
+      "status": "downloaded",
+      "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\omrchecker\\samples"
+    },
+    "kaggle": {
+      "bubble_dataset": {
+        "slug": "rijalghodi/bubble-answer-dataset",
+        "status": "skipped",
+        "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\kaggle\\bubble_dataset"
+      },
+      "omr_sheets": {
+        "slug": "rafay5555/omr-image-dataset",
+        "status": "skipped",
+        "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\kaggle\\omr_sheets"
+      }
+    }
+  },
+  "counts": {
+    "omrchecker_images": 38,
+    "kaggle_bubble_images": 0,
+    "kaggle_sheet_images": 0
+  },
+  "generated_mapping": "data/ground_truth/omrchecker_code_to_rollno.csv",
+  "samples": {
+    "omrchecker": [
+      {
+        "path": "data/raw/omrchecker/samples/answer-key/using-csv/adrian_omr.png",
+        "width": 341,
+        "height": 504,
+        "mode": "RGB",
+        "bytes": 25829
+      },
+      {
+        "path": "data/raw/omrchecker/samples/answer-key/weighted-answers/images/adrian_omr.png",
+        "width": 525,
+        "height": 700,
+        "mode": "P",
+        "bytes": 105167
+      },
+      {
+        "path": "data/raw/omrchecker/samples/answer-key/weighted-answers/images/adrian_omr_2.png",
+        "width": 341,
+        "height": 504,
+        "mode": "RGB",
+        "bytes": 25829
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/Antibodyy/simple_omr_sheet.jpg",
+        "width": 260,
+        "height": 280,
+        "mode": "RGB",
+        "bytes": 7574
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/celin-mampilly/MobileCamera/sheet1.jpg",
+        "width": 1011,
+        "height": 502,
+        "mode": "RGB",
+        "bytes": 49654
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/DomBrzezinski/photos/omr_survey_1.jpg",
+        "width": 1536,
+        "height": 2048,
+        "mode": "RGB",
+        "bytes": 317835
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/DomBrzezinski/photos/omr_survey_2.jpg",
+        "width": 1200,
+        "height": 1600,
+        "mode": "RGB",
+        "bytes": 191446
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/dxuian/omrcollegesheet.jpg",
+        "width": 682,
+        "height": 461,
+        "mode": "RGB",
+        "bytes": 97853
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/EricSoOSU/RTLSampleBubbleSheet.jpg",
+        "width": 340,
+        "height": 500,
+        "mode": "RGB",
+        "bytes": 33384
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/ibrahimkilic/yes_no_questionnarie.jpg",
+        "width": 660,
+        "height": 438,
+        "mode": "RGB",
+        "bytes": 27121
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/samuelIkoli/waec_sample.jpeg",
+        "width": 632,
+        "height": 408,
+        "mode": "RGB",
+        "bytes": 45063
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/Sandeep-1507/omr-1.png",
+        "width": 1409,
+        "height": 2128,
+        "mode": "P",
+        "bytes": 381247
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/Sandeep-1507/omr-2.png",
+        "width": 602,
+        "height": 910,
+        "mode": "RGB",
+        "bytes": 130973
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/Sandeep-1507/omr-3.png",
+        "width": 602,
+        "height": 895,
+        "mode": "RGB",
+        "bytes": 144032
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/Shamanth/omr_sheet_01.png",
+        "width": 738,
+        "height": 913,
+        "mode": "P",
+        "bytes": 107647
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UmarFarootAPS/omr_marker.jpg",
+        "width": 160,
+        "height": 159,
+        "mode": "RGB",
+        "bytes": 5550
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UmarFarootAPS/scans/scan-type-1.jpg",
+        "width": 850,
+        "height": 1076,
+        "mode": "RGB",
+        "bytes": 304722
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UmarFarootAPS/scans/scan-type-2.jpg",
+        "width": 1000,
+        "height": 1451,
+        "mode": "RGB",
+        "bytes": 237392
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UPSC-mock/answer_key.jpg",
+        "width": 1512,
+        "height": 2016,
+        "mode": "RGB",
+        "bytes": 291737
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UPSC-mock/scan-angles/angle-1.jpg",
+        "width": 912,
+        "height": 2000,
+        "mode": "RGB",
+        "bytes": 160882
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UPSC-mock/scan-angles/angle-2.jpg",
+        "width": 912,
+        "height": 2000,
+        "mode": "RGB",
+        "bytes": 182385
+      },
+      {
+        "path": "data/raw/omrchecker/samples/community/UPSC-mock/scan-angles/angle-3.jpg",
+        "width": 912,
+        "height": 2000,
+        "mode": "RGB",
+        "bytes": 179112
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample1/MobileCamera/sheet1.jpg",
+        "width": 930,
+        "height": 1240,
+        "mode": "L",
+        "bytes": 162012
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample1/omr_marker.jpg",
+        "width": 160,
+        "height": 159,
+        "mode": "RGB",
+        "bytes": 5550
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample2/AdrianSample/adrian_omr.png",
+        "width": 525,
+        "height": 700,
+        "mode": "P",
+        "bytes": 105167
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample2/AdrianSample/adrian_omr_2.png",
+        "width": 341,
+        "height": 504,
+        "mode": "RGB",
+        "bytes": 25829
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample3/colored-thick-sheet/rgb-100-gsm.jpg",
+        "width": 1200,
+        "height": 1600,
+        "mode": "RGB",
+        "bytes": 137681
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample3/xeroxed-thin-sheet/grayscale-80-gsm.jpg",
+        "width": 1512,
+        "height": 2016,
+        "mode": "RGB",
+        "bytes": 187367
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample4/IMG_20201116_143512.jpg",
+        "width": 2736,
+        "height": 2736,
+        "mode": "RGB",
+        "bytes": 421479
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample4/IMG_20201116_150717658.jpg",
+        "width": 3120,
+        "height": 4160,
+        "mode": "RGB",
+        "bytes": 386960
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample4/IMG_20201116_150750830.jpg",
+        "width": 3120,
+        "height": 4160,
+        "mode": "RGB",
+        "bytes": 307198
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample5/omr_marker.jpg",
+        "width": 160,
+        "height": 159,
+        "mode": "RGB",
+        "bytes": 5550
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample5/ScanBatch1/camscanner-1.jpg",
+        "width": 1066,
+        "height": 1111,
+        "mode": "RGB",
+        "bytes": 127651
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample5/ScanBatch2/camscanner-2.jpg",
+        "width": 1046,
+        "height": 1220,
+        "mode": "RGB",
+        "bytes": 127863
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample6/doc-scans/sample_roll_01.jpg",
+        "width": 1653,
+        "height": 2339,
+        "mode": "RGB",
+        "bytes": 246590
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample6/doc-scans/sample_roll_02.jpg",
+        "width": 1653,
+        "height": 2339,
+        "mode": "RGB",
+        "bytes": 244049
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample6/doc-scans/sample_roll_03.jpg",
+        "width": 1653,
+        "height": 2339,
+        "mode": "RGB",
+        "bytes": 244321
+      },
+      {
+        "path": "data/raw/omrchecker/samples/sample6/reference.png",
+        "width": 2480,
+        "height": 3508,
+        "mode": "P",
+        "bytes": 178069
+      }
+    ],
+    "kaggle_bubble_preview": [],
+    "kaggle_sheet_preview": []
+  }
+}

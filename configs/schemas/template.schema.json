@@ -1,0 +1,354 @@
+{
+  "$defs": {
+    "CodeRegionSpec": {
+      "description": "Specification for the embedded sheet code region (bubble ID grid and/or QR/barcode).",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "auto",
+          "enum": [
+            "bubble_grid",
+            "qr",
+            "barcode",
+            "auto"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "box": {
+          "$ref": "#/$defs/NormalizedBox"
+        },
+        "qr_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "num_columns": {
+          "default": 4,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Num Columns",
+          "type": "integer"
+        },
+        "rows_per_column": {
+          "default": 10,
+          "maximum": 36,
+          "minimum": 2,
+          "title": "Rows Per Column",
+          "type": "integer"
+        },
+        "alphabet": {
+          "default": "0123456789",
+          "minLength": 2,
+          "title": "Alphabet",
+          "type": "string"
+        },
+        "column_major": {
+          "default": true,
+          "title": "Column Major",
+          "type": "boolean"
+        },
+        "bubble_radius_ratio": {
+          "default": 0.012,
+          "exclusiveMinimum": 0.001,
+          "maximum": 0.08,
+          "title": "Bubble Radius Ratio",
+          "type": "number"
+        },
+        "code_prefix": {
+          "default": "",
+          "title": "Code Prefix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "box"
+      ],
+      "title": "CodeRegionSpec",
+      "type": "object"
+    },
+    "FiducialSpec": {
+      "description": "Configuration for corner fiducial marker detection and geometric fallbacks.",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "expected_corners": {
+          "default": 4,
+          "maximum": 4,
+          "minimum": 4,
+          "title": "Expected Corners",
+          "type": "integer"
+        },
+        "quadrant_search_fraction": {
+          "default": 0.22,
+          "exclusiveMinimum": 0.05,
+          "maximum": 0.45,
+          "title": "Quadrant Search Fraction",
+          "type": "number"
+        },
+        "min_area_ratio": {
+          "default": 0.0001,
+          "exclusiveMaximum": 0.1,
+          "exclusiveMinimum": 0.0,
+          "title": "Min Area Ratio",
+          "type": "number"
+        },
+        "max_area_ratio": {
+          "default": 0.02,
+          "exclusiveMaximum": 0.25,
+          "exclusiveMinimum": 0.0001,
+          "title": "Max Area Ratio",
+          "type": "number"
+        },
+        "aspect_ratio_min": {
+          "default": 0.5,
+          "exclusiveMinimum": 0.1,
+          "maximum": 1.0,
+          "title": "Aspect Ratio Min",
+          "type": "number"
+        },
+        "aspect_ratio_max": {
+          "default": 2.0,
+          "maximum": 5.0,
+          "minimum": 1.0,
+          "title": "Aspect Ratio Max",
+          "type": "number"
+        },
+        "fallback_to_page_contour": {
+          "default": true,
+          "title": "Fallback To Page Contour",
+          "type": "boolean"
+        },
+        "fallback_to_hough_deskew": {
+          "default": true,
+          "title": "Fallback To Hough Deskew",
+          "type": "boolean"
+        }
+      },
+      "title": "FiducialSpec",
+      "type": "object"
+    },
+    "NormalizedBox": {
+      "description": "Axis-aligned bounding box in canonical normalized coordinates [0.0, 1.0].",
+      "properties": {
+        "x": {
+          "description": "Left X coordinate in [0, 1)",
+          "exclusiveMaximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "description": "Top Y coordinate in [0, 1)",
+          "exclusiveMaximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "description": "Normalized width in (0, 1]",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "description": "Normalized height in (0, 1]",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "H",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "NormalizedBox",
+      "type": "object"
+    },
+    "QuestionBlockSpec": {
+      "description": "Defines a contiguous rectangular block of MCQ bubble rows.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "start_question": {
+          "minimum": 1,
+          "title": "Start Question",
+          "type": "integer"
+        },
+        "num_questions": {
+          "minimum": 1,
+          "title": "Num Questions",
+          "type": "integer"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "box": {
+          "$ref": "#/$defs/NormalizedBox"
+        },
+        "bubble_radius_ratio": {
+          "default": 0.012,
+          "exclusiveMinimum": 0.001,
+          "maximum": 0.08,
+          "title": "Bubble Radius Ratio",
+          "type": "number"
+        },
+        "orientation": {
+          "default": "row_per_question",
+          "enum": [
+            "row_per_question",
+            "col_per_question"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "start_question",
+        "num_questions",
+        "box"
+      ],
+      "title": "QuestionBlockSpec",
+      "type": "object"
+    },
+    "SetRegionSpec": {
+      "description": "Specification for identifying the question paper booklet set (default A, B, C, D).",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "bubble",
+          "enum": [
+            "bubble",
+            "code_mapping",
+            "default"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sets": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sets",
+          "type": "array"
+        },
+        "default_set": {
+          "default": "A",
+          "title": "Default Set",
+          "type": "string"
+        },
+        "bubble_radius_ratio": {
+          "default": 0.012,
+          "exclusiveMinimum": 0.001,
+          "maximum": 0.08,
+          "title": "Bubble Radius Ratio",
+          "type": "number"
+        },
+        "orientation": {
+          "default": "horizontal",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        }
+      },
+      "title": "SetRegionSpec",
+      "type": "object"
+    }
+  },
+  "description": "Master JSON-configurable layout template for an OMR sheet design.",
+  "properties": {
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "canonical_width": {
+      "default": 1600,
+      "maximum": 6000,
+      "minimum": 300,
+      "title": "Canonical Width",
+      "type": "integer"
+    },
+    "canonical_height": {
+      "default": 2200,
+      "maximum": 8000,
+      "minimum": 300,
+      "title": "Canonical Height",
+      "type": "integer"
+    },
+    "fiducials": {
+      "$ref": "#/$defs/FiducialSpec"
+    },
+    "code_region": {
+      "$ref": "#/$defs/CodeRegionSpec"
+    },
+    "set_region": {
+      "$ref": "#/$defs/SetRegionSpec"
+    },
+    "question_blocks": {
+      "items": {
+        "$ref": "#/$defs/QuestionBlockSpec"
+      },
+      "minItems": 1,
+      "title": "Question Blocks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "code_region",
+    "question_blocks"
+  ],
+  "title": "TemplateConfig",
+  "type": "object"
+}
