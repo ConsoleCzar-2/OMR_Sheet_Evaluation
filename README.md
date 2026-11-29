@@ -12,7 +12,6 @@
   <img src="https://img.shields.io/badge/FastAPI-0.111+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI 0.111+" />
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
   <img src="https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.0+" />
-  <img src="https://img.shields.io/badge/IIEST%20Shibpur-7th%20Sem%20DIP-D6B37C?style=flat-square" alt="IIEST Shibpur DIP" />
 </p>
 
 [Technical Report](docs/report.md) · [Wiki & Documentation](docs/Home.md) · [System Architecture](docs/System-Architecture.md) · [API & Web UI Guide](docs/API-and-Web-UI-Guide.md)
@@ -111,7 +110,7 @@ pytest -v
 
 ---
 
-## Documentation (`docs/`)
+## Documentation
 
 Detailed technical guides, mathematical derivations, schemas, and the assignment report live in [`docs/`](docs/):
 
