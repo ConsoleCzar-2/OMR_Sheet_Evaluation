@@ -46,16 +46,19 @@ flowchart TD
 
 ```text
 OMR_Sheet_Evaluation/
+├── app/                     # Uvicorn root alias re-exporting backend.main:app (`uvicorn app.main:app --reload`)
+├── backend/                 # FastAPI app (`main.py`, `schemas.py`, `routes/{configs,evaluate,benchmarks}.py`)
 ├── configs/                 # Production JSON templates, keys, scoring rules, and schemas
 ├── data/
 │   ├── ground_truth/        # Dataset manifest, code-to-rollno maps, and verified sheet ground truths
 │   ├── raw/                 # Downloaded Kaggle and OMRChecker datasets (gitignored)
 │   └── synthetic_stress/    # Perturbed evaluation fixtures (gitignored)
 ├── docs/                    # Wiki documentation and exported benchmark figures (docs/figures/)
+├── frontend/                # React 18 + TypeScript + Vite workbench (`npm run dev`)
 ├── models/                  # Tracked RBF-SVM (.joblib), TinyOMRCNN (.pt), and training_metrics.json
 ├── scripts/                 # Dataset download and automated benchmark runners
 ├── src/omr_eval/            # Core Python DIP evaluation, ML baseline, and benchmarking package
-├── tests/                   # Automated pytest unit and CLI integration tests
+├── tests/                   # Automated pytest unit, CLI, and FastAPI integration tests
 ├── pyproject.toml           # Editable package configuration
 └── requirements.txt         # Pinned dependencies
 ```

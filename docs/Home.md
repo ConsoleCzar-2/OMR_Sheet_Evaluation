@@ -12,6 +12,7 @@ Welcome to the documentation wiki for the **OMR Sheet Evaluation System**, a con
 - **Embedded Code to Roll-No Indirection**: Decodes bubble-encoded ID grids or QR/1D barcodes and maps them to official candidate roll numbers via `code_to_rollno.csv`, grading sheets non-destructively with structured review flags (`UNMAPPED_CODE`, `UNREADABLE_CODE`, `AMBIGUOUS_ID`) when decoding fails.
 - **Multi-Set Grading and Exports**: Evaluates 4 default question paper sets (`A`, `B`, `C`, `D`) under configurable JSON scoring policies and exports `results.csv`, `review_queue.csv`, `results.json`, `item_analysis.csv`, and annotated diagnostic sheets.
 - **Empirical Benchmarks and ML/CNN Comparison**: Includes a 4-stage DIP ablation suite, 5-axis synthetic stress tests, embedded-code triage verification, and head-to-head comparison against `RBF-SVM` and a lightweight PyTorch `TinyOMRCNN` trained on Kaggle patches.
+- **Interactive FastAPI + React/TS Web Workbench**: Exposes live 6-stage DIP visual inspection, synchronized `Interactive` / `Raw JSON` configuration editors with a live geometry blueprint, human-review queue filtering, and benchmark charts via `uvicorn app.main:app --reload` and `npm run dev`.
 
 ---
 
@@ -22,5 +23,6 @@ Welcome to the documentation wiki for the **OMR Sheet Evaluation System**, a con
 | [System Architecture](System-Architecture) | Package structure, module responsibilities, and end-to-end processing flow. |
 | [DIP Pipeline and Algorithms](DIP-Pipeline-and-Algorithms) | Mathematical and algorithmic details of preprocessing, registration, bubble scoring, and ID mapping. |
 | [Benchmarks and ML Comparison](Benchmarks-and-ML-Comparison) | Quantitative ablations, `RBF-SVM` and `TinyOMRCNN` comparison, stress curves, and runtime profiling. |
+| [API and Web UI Guide](API-and-Web-UI-Guide) | FastAPI REST endpoints, Vite React/TypeScript workbench usage, and local run instructions. |
 | [Dataset and Configuration Guide](Dataset-and-Configuration-Guide) | Kaggle and OMRChecker datasets plus JSON/CSV schemas for templates, keys, scoring, and DIP parameters. |
 | [CLI and Output Reference](CLI-and-Output-Reference) | Command-line flags (`evaluate` and `benchmark`), output file schemas, review flags, and visual legend. |

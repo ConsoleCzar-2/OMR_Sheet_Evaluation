@@ -82,12 +82,13 @@ OMR_Sheet_Evaluation/
 │   ├── raw/                     # Raw public OMR datasets (gitignored)
 │   ├── ground_truth/            # Ground-truth annotations, sheet labels, and manifests
 │   └── synthetic_stress/        # Generated perturbation datasets (gitignored)
-├── backend/                     # FastAPI backend application (Phase 4)
-├── frontend/                    # React + TypeScript + Vite web dashboard (Phase 4)
+├── app/                         # Uvicorn convenience alias (`uvicorn app.main:app --reload`)
+├── backend/                     # FastAPI backend application
+├── frontend/                    # React + TypeScript + Vite web workbench
 ├── scripts/
 │   ├── download_dataset.py      # Dataset acquisition and cataloging
 │   └── run_benchmarks.py        # Automated benchmark and plot generator
-├── tests/                       # Automated pytest unit and CLI integration tests (20/20 passing)
+├── tests/                       # Automated pytest unit, CLI, and API tests (24/24 passing)
 ├── docs/                        # GitHub Wiki documentation and exported figures (docs/figures/)
 ├── pyproject.toml               # Package build metadata
 ├── requirements.txt             # Pinned Python dependencies
@@ -164,21 +165,22 @@ python scripts/run_benchmarks.py --out docs/figures --summary-out outputs/benchm
 ```
 *(Pass `--skip-train` or use `python -m omr_eval.cli benchmark --skip-train` to reuse cached weights in `models/`.)*
 
-### 3. Interactive Web Dashboard (Phase 4 Target)
+### 3. Interactive Web Dashboard
 Run the FastAPI backend and React web client locally:
 
 **Terminal 1 — API Backend (FastAPI)**:
 ```powershell
-uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload
 ```
 
 **Terminal 2 — Frontend (React + TypeScript)**:
 ```powershell
 cd frontend
 npm install
-npx vite --port 5173
+npm run dev
 ```
 Access the dashboard at `http://localhost:5173`.
+*(Alternatively, build `frontend/dist` with `npm run build` and serve both API and UI from FastAPI on `http://127.0.0.1:8000`.)*
 
 ---
 
@@ -198,5 +200,6 @@ Detailed architectural notes, DIP algorithms, dataset references, and CLI specif
 - [System Architecture](docs/System-Architecture.md) — Module hierarchy and processing dataflow.
 - [DIP Pipeline and Algorithms](docs/DIP-Pipeline-and-Algorithms.md) — Illumination normalization, 3-tier registration, ring erosion, lattice recovery, and dual-threshold scoring.
 - [Benchmarks and ML Comparison](docs/Benchmarks-and-ML-Comparison.md) — Quantitative ablations, `RBF-SVM` and `TinyOMRCNN` comparisons, stress curves, and runtime profiling.
+- [API and Web UI Guide](docs/API-and-Web-UI-Guide.md) — FastAPI REST endpoints and React/TypeScript workbench reference.
 - [Dataset and Configuration Guide](docs/Dataset-and-Configuration-Guide.md) — Datasets and JSON/CSV configuration schemas.
 - [CLI and Output Reference](docs/CLI-and-Output-Reference.md) — Command-line flags, exported CSV/JSON schemas, and review flags.
