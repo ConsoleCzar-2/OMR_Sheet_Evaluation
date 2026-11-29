@@ -157,11 +157,12 @@ python scripts/download_dataset.py
 Process scanned sheets headlessly using JSON configuration files:
 ```powershell
 python -m omr_eval.cli evaluate `
-  --input data/raw/omrchecker/samples `
-  --template configs/default_template.json `
+  --input data/raw/omrchecker/samples/sample4 `
+  --template configs/omrchecker_sample4_template.json `
   --key configs/default_answer_key.json `
   --scoring configs/default_scoring.json `
-  --mapping configs/sample_code_to_rollno.csv `
+  --mapping data/ground_truth/omrchecker_code_to_rollno.csv `
+  --save-stages `
   --out outputs/evaluation_run
 ```
 
@@ -194,6 +195,9 @@ pytest -v
 
 ## Documentation
 
-Detailed architectural notes and schema specifications are maintained in the [`docs/`](docs/) directory:
-- [System Architecture](docs/architecture.md) — Module hierarchy and processing dataflow.
-- [Dataset & Configuration Specifications](docs/dataset_and_configs.md) — Comprehensive guide to JSON templates, answer key formats, and scoring definitions.
+Detailed architectural notes, DIP algorithms, dataset references, and CLI specifications are maintained in [`docs/`](docs/) (which also syncs to the GitHub Wiki):
+- [Wiki Home](docs/Home.md) — Overview and wiki navigation index.
+- [System Architecture](docs/System-Architecture.md) — Module hierarchy and processing dataflow.
+- [DIP Pipeline and Algorithms](docs/DIP-Pipeline-and-Algorithms.md) — Illumination normalization, 3-tier registration, ring erosion, and dual-threshold scoring.
+- [Dataset and Configuration Guide](docs/Dataset-and-Configuration-Guide.md) — Datasets and JSON/CSV configuration schemas.
+- [CLI and Output Reference](docs/CLI-and-Output-Reference.md) — Command-line flags, exported CSV/JSON schemas, and review flags.

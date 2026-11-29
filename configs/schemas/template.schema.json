@@ -127,6 +127,18 @@
           "title": "Aspect Ratio Max",
           "type": "number"
         },
+        "target_box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional canonical normalized box spanned by the 4 detected fiducial centroids. Defaults to outer page inset [0.03, 0.03, 0.94, 0.94] when omitted."
+        },
         "fallback_to_page_contour": {
           "default": true,
           "title": "Fallback To Page Contour",

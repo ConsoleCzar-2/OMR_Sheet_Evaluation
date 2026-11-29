@@ -1,12 +1,12 @@
 {
   "name": "omrchecker_sample4_11q",
-  "description": "Template mapped from Udayraj123/OMRChecker samples/sample4 (11 MCQ questions, 4 options).",
+  "description": "Template mapped from Udayraj123/OMRChecker samples/sample4 (11 MCQ questions, 4 options A-D).",
   "canonical_width": 1189,
   "canonical_height": 1682,
   "fiducials": {
     "enabled": false,
     "expected_corners": 4,
-    "quadrant_search_fraction": 0.22,
+    "quadrant_search_fraction": 0.25,
     "min_area_ratio": 0.0001,
     "max_area_ratio": 0.02,
     "aspect_ratio_min": 0.5,
@@ -45,8 +45,8 @@
       "num_questions": 11,
       "options": ["A", "B", "C", "D"],
       "box": {
-        "x": 0.112,
-        "y": 0.406,
+        "x": 0.092,
+        "y": 0.397,
         "w": 0.266,
         "h": 0.405
       },

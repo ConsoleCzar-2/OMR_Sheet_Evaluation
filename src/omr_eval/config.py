@@ -45,6 +45,13 @@ class FiducialSpec(BaseModel):
     max_area_ratio: float = Field(default=0.02, gt=0.0001, lt=0.25)
     aspect_ratio_min: float = Field(default=0.5, gt=0.1, le=1.0)
     aspect_ratio_max: float = Field(default=2.0, ge=1.0, le=5.0)
+    target_box: Optional[NormalizedBox] = Field(
+        default=None,
+        description=(
+            "Optional canonical normalized box spanned by the 4 detected fiducial centroids. "
+            "Defaults to outer page inset [0.03, 0.03, 0.94, 0.94] when omitted."
+        ),
+    )
     fallback_to_page_contour: bool = True
     fallback_to_hough_deskew: bool = True
 
@@ -207,18 +214,18 @@ class DIPParamsConfig(BaseModel):
     apply_clahe: bool = False
     clahe_clip_limit: float = Field(default=2.0, gt=0.1, le=10.0)
     adaptive_method: Literal["gaussian", "mean", "sauvola", "otsu_block"] = "gaussian"
-    adaptive_block_size: int = Field(default=31, ge=7, le=151)
-    adaptive_c: float = Field(default=10.0, ge=-20.0, le=40.0)
-    inner_mask_shrink: float = Field(default=0.72, gt=0.3, le=0.98)
+    adaptive_block_size: int = Field(default=51, ge=7, le=151)
+    adaptive_c: float = Field(default=18.0, ge=-20.0, le=40.0)
+    inner_mask_shrink: float = Field(default=0.65, gt=0.3, le=0.98)
     annulus_inner_ratio: float = Field(default=1.15, ge=1.0, le=1.6)
     annulus_outer_ratio: float = Field(default=1.45, gt=1.1, le=2.2)
-    weight_fill_ratio: float = Field(default=0.65, ge=0.0, le=1.0)
-    weight_intensity_drop: float = Field(default=0.35, ge=0.0, le=1.0)
-    t_low: float = Field(default=0.18, ge=0.01, le=0.9)
-    t_mid: float = Field(default=0.30, ge=0.05, le=0.95)
-    t_high: float = Field(default=0.42, ge=0.1, le=0.99)
-    delta_margin: float = Field(default=0.12, ge=0.0, le=0.6)
-    delta_faint: float = Field(default=0.10, ge=0.0, le=0.6)
+    weight_fill_ratio: float = Field(default=0.15, ge=0.0, le=1.0)
+    weight_intensity_drop: float = Field(default=0.85, ge=0.0, le=1.0)
+    t_low: float = Field(default=0.22, ge=0.01, le=0.9)
+    t_mid: float = Field(default=0.29, ge=0.05, le=0.95)
+    t_high: float = Field(default=0.35, ge=0.1, le=0.99)
+    delta_margin: float = Field(default=0.10, ge=0.0, le=0.6)
+    delta_faint: float = Field(default=0.20, ge=0.0, le=0.6)
     enable_hybrid_refinement: bool = True
     refinement_max_shift_ratio: float = Field(default=0.25, ge=0.0, le=0.6)
 

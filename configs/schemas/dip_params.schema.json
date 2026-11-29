@@ -55,21 +55,21 @@
       "type": "string"
     },
     "adaptive_block_size": {
-      "default": 31,
+      "default": 51,
       "maximum": 151,
       "minimum": 7,
       "title": "Adaptive Block Size",
       "type": "integer"
     },
     "adaptive_c": {
-      "default": 10.0,
+      "default": 18.0,
       "maximum": 40.0,
       "minimum": -20.0,
       "title": "Adaptive C",
       "type": "number"
     },
     "inner_mask_shrink": {
-      "default": 0.72,
+      "default": 0.65,
       "exclusiveMinimum": 0.3,
       "maximum": 0.98,
       "title": "Inner Mask Shrink",
@@ -90,49 +90,49 @@
       "type": "number"
     },
     "weight_fill_ratio": {
-      "default": 0.65,
+      "default": 0.15,
       "maximum": 1.0,
       "minimum": 0.0,
       "title": "Weight Fill Ratio",
       "type": "number"
     },
     "weight_intensity_drop": {
-      "default": 0.35,
+      "default": 0.85,
       "maximum": 1.0,
       "minimum": 0.0,
       "title": "Weight Intensity Drop",
       "type": "number"
     },
     "t_low": {
-      "default": 0.18,
+      "default": 0.22,
       "maximum": 0.9,
       "minimum": 0.01,
       "title": "T Low",
       "type": "number"
     },
     "t_mid": {
-      "default": 0.3,
+      "default": 0.29,
       "maximum": 0.95,
       "minimum": 0.05,
       "title": "T Mid",
       "type": "number"
     },
     "t_high": {
-      "default": 0.42,
+      "default": 0.35,
       "maximum": 0.99,
       "minimum": 0.1,
       "title": "T High",
       "type": "number"
     },
     "delta_margin": {
-      "default": 0.12,
+      "default": 0.1,
       "maximum": 0.6,
       "minimum": 0.0,
       "title": "Delta Margin",
       "type": "number"
     },
     "delta_faint": {
-      "default": 0.1,
+      "default": 0.2,
       "maximum": 0.6,
       "minimum": 0.0,
       "title": "Delta Faint",
