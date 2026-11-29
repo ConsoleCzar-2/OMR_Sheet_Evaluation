@@ -3,7 +3,7 @@
 ## 1. Datasets
 
 ### Primary Training & Evaluation Dataset (Kaggle)
-- **Bubble Patch Classification (`rijalghodi/bubble-answer-dataset`)**: Individual cropped bubble patches labeled by mark state (e.g., unmarked, filled, crossed, invalid). Used to train and evaluate the RBF-SVM and lightweight PyTorch CNN comparison baselines and calibrate bubble-level thresholds.
+- **Bubble Patch Classification (`zalcode/bubble-answer-dataset`)**: Individual cropped bubble patches labeled by mark state (`default` [unmarked], `filled`, `crossed`, `invalid`). Used to train and evaluate the RBF-SVM and lightweight PyTorch CNN comparison baselines and calibrate bubble-level thresholds.
 - **Full Scanned OMR Pages (`rafay5555/omr-image-dataset`)**: High-resolution scanned OMR document pages used for pipeline creation, alignment calibration, and end-to-end testing.
 - **Local Directory**: `data/raw/kaggle/bubble_dataset/` and `data/raw/kaggle/omr_sheets/`.
 

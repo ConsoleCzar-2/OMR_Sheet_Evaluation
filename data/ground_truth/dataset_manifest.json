@@ -1,26 +1,26 @@
 {
   "sources": {
     "omrchecker": {
-      "status": "downloaded",
+      "status": "ready",
       "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\omrchecker\\samples"
     },
     "kaggle": {
       "bubble_dataset": {
-        "slug": "rijalghodi/bubble-answer-dataset",
-        "status": "skipped",
+        "slug": "zalcode/bubble-answer-dataset",
+        "status": "downloaded",
         "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\kaggle\\bubble_dataset"
       },
       "omr_sheets": {
         "slug": "rafay5555/omr-image-dataset",
-        "status": "skipped",
+        "status": "ready",
         "path": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\kaggle\\omr_sheets"
       }
     }
   },
   "counts": {
     "omrchecker_images": 38,
-    "kaggle_bubble_images": 0,
-    "kaggle_sheet_images": 0
+    "kaggle_bubble_images": 656,
+    "kaggle_sheet_images": 49
   },
   "generated_mapping": "data/ground_truth/omrchecker_code_to_rollno.csv",
   "samples": {
@@ -292,7 +292,289 @@
         "bytes": 178069
       }
     ],
-    "kaggle_bubble_preview": [],
-    "kaggle_sheet_preview": []
+    "kaggle_bubble_preview": [
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-001528_png.rf.04c955d817a36f23ee502fddea027735.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4558
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002505_png.rf.4b892b680a4fbc07281233018e233395.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4752
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002517_png.rf.31fe0191f1ecfac5e4fbf6e177e32431.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4486
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002548_png.rf.7f6bda9cfcfe3c04e47c7f428e69dc2c.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4438
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002600_png.rf.2742d725628a66551c74fe98e1244cbd.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4651
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002611_png.rf.5f858a39d82e86752ba57537f762d97e.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4459
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002646_png.rf.2397a65cf2f4510987e1871df4b91bac.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4619
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-002713_png.rf.224502c640602acee1e7b8c23fa59149.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4568
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003131_png.rf.380c61cab7bc6387aa9c82ae563906a0.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5455
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003144_png.rf.ee0153e5f630e026ea5af6702975775a.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5745
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003233_png.rf.80c686ad154b9a1dd622187edebea15b.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5193
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003256_png.rf.481d56e993a9f33e4f666af6ed0956d3.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5428
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003449_png.rf.ca774befd7da1f7766001800037618b9.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5254
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003621_png.rf.8080fd04fc99bae5488c84c6a3038780.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4639
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003632_png.rf.89a1c4c4242a8956dfa79471f14360fd.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5615
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003854_png.rf.26bdb41dc2ea661c92c1f3d82a775976.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5489
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-003956_png.rf.83f091e90f64a6f50c11302da2730392.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5157
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-004010_png.rf.8275df47bfff8d23abf7057f08f1b34f.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5315
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-004032_png.rf.0c01c4f1f647aac43f110c1a9aa413ca.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 5367
+      },
+      {
+        "path": "data/raw/kaggle/bubble_dataset/test/Screenshot-2024-05-26-004308_png.rf.25124dd9a2a9128c8c4ad9ee964c14d0.jpg",
+        "width": 224,
+        "height": 224,
+        "mode": "RGB",
+        "bytes": 4819
+      }
+    ],
+    "kaggle_sheet_preview": [
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page1.JPG",
+        "width": 1403,
+        "height": 1798,
+        "mode": "RGB",
+        "bytes": 349073
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page10.JPG",
+        "width": 1936,
+        "height": 1521,
+        "mode": "RGB",
+        "bytes": 446049
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page11.JPG",
+        "width": 1811,
+        "height": 1323,
+        "mode": "RGB",
+        "bytes": 313110
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page12.JPG",
+        "width": 1673,
+        "height": 1263,
+        "mode": "RGB",
+        "bytes": 266016
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page13.JPG",
+        "width": 1670,
+        "height": 1296,
+        "mode": "RGB",
+        "bytes": 303399
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page14.JPG",
+        "width": 1796,
+        "height": 1360,
+        "mode": "RGB",
+        "bytes": 342720
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page15.JPG",
+        "width": 1720,
+        "height": 1318,
+        "mode": "RGB",
+        "bytes": 305254
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page16.JPG",
+        "width": 1707,
+        "height": 1249,
+        "mode": "RGB",
+        "bytes": 324279
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page17.JPG",
+        "width": 1277,
+        "height": 1684,
+        "mode": "RGB",
+        "bytes": 279315
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page18.JPG",
+        "width": 1337,
+        "height": 1758,
+        "mode": "RGB",
+        "bytes": 395938
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page19.JPG",
+        "width": 1185,
+        "height": 1783,
+        "mode": "RGB",
+        "bytes": 280485
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page2.JPG",
+        "width": 1285,
+        "height": 1698,
+        "mode": "RGB",
+        "bytes": 251170
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page20.JPG",
+        "width": 1308,
+        "height": 1803,
+        "mode": "RGB",
+        "bytes": 308963
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page21.JPG",
+        "width": 1182,
+        "height": 1535,
+        "mode": "RGB",
+        "bytes": 253180
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page22.JPG",
+        "width": 1314,
+        "height": 1664,
+        "mode": "RGB",
+        "bytes": 331151
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page23.JPG",
+        "width": 1232,
+        "height": 1723,
+        "mode": "RGB",
+        "bytes": 284948
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page24.JPG",
+        "width": 1318,
+        "height": 1840,
+        "mode": "RGB",
+        "bytes": 363456
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page25.JPG",
+        "width": 1244,
+        "height": 1886,
+        "mode": "RGB",
+        "bytes": 323812
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page26.JPG",
+        "width": 1349,
+        "height": 1713,
+        "mode": "RGB",
+        "bytes": 343199
+      },
+      {
+        "path": "data/raw/kaggle/omr_sheets/Page27.JPG",
+        "width": 1331,
+        "height": 1834,
+        "mode": "RGB",
+        "bytes": 373863
+      }
+    ]
   }
 }

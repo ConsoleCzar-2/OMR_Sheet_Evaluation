@@ -22,7 +22,7 @@ OMRCHECKER_REPO_TMP = DATA_RAW / "omrchecker_repo"
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 
 KAGGLE_DATASETS = {
-    "bubble_dataset": "rijalghodi/bubble-answer-dataset",
+    "bubble_dataset": "zalcode/bubble-answer-dataset",
     "omr_sheets": "rafay5555/omr-image-dataset",
 }
 

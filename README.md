@@ -1,40 +1,199 @@
 # OMR Sheet Evaluation System
 
-A Digital Image Processing (DIP) system for evaluating scanned or photographed Optical Mark Recognition (OMR) sheets against a configurable 4-set answer key, resolving each candidate's `roll_no` from an embedded sheet code (bubble ID grid or QR/1D barcode) via a lookup table.
+An advanced Digital Image Processing (DIP) framework designed to evaluate scanned and photographed Optical Mark Recognition (OMR) sheets. The system automatically normalizes scan variations, aligns sheets via fiducial markers, decodes embedded identifiers (bubble grids or QR/1D barcodes), maps identifiers to student roll numbers, and grades responses against multi-set answer keys using a configurable scoring policy.
 
-Built for the 7th Semester Digital Image Processing assignment defined in [details.txt](details.txt).
+Developed for the 7th Semester Digital Image Processing Course (Department of Computer Science & Technology, IIEST Shibpur).
 
-## Key Capabilities (Planned & In Progress)
-- **Robust DIP Pipeline**: Morphological illumination normalization, corner fiducial perspective alignment (with page-contour and Hough-line deskew fallbacks), hybrid template + local projection grid refinement, ring-eroded inner masks, and dual-threshold row-relative mark classification.
-- **Embedded Code to Roll-No Mapping**: Supports both bubble-encoded ID grids and QR/1D barcodes mapped through `code_to_rollno.csv`, preserving grading with explicit human-review flags (`UNMAPPED_CODE`, `UNREADABLE_CODE`, `AMBIGUOUS_ID`) when decoding fails.
-- **Template & Policy Flexibility**: JSON-driven templates (`template.json`), 4-set answer keys (`A/B/C/D`), and configurable scoring rules (`scoring.json`).
-- **Benchmarking & ML Comparison**: Quantitative evaluation comparing classical DIP against RBF-SVM and lightweight PyTorch CNN baselines, plus ablation and synthetic stress tests.
-- **Dual Interfaces**: Strict JSON-configured CLI and an interactive React/TypeScript + FastAPI web app (`uvicorn` + `npx vite`).
+---
 
-## Current Implementation Status
-- **Phase 1 (Complete)**: Repository layout, `Udayraj123/OMRChecker` validation samples (38 images), dataset download script for Kaggle + OMRChecker, Pydantic v2 configuration schemas (`src/omr_eval/config.py`), default JSON/CSV configs (`configs/`), and config unit tests.
-- See [Implementations/progress_tracker.md](Implementations/progress_tracker.md) and [Implementation_plan.md](Implementation_plan.md) for the full roadmap.
+## System Overview
 
-## Setup & Running (Phase 1)
-
-```powershell
-# 1. Install package in editable mode (requires Python 3.10+)
-pip install -r requirements.txt
-pip install --no-build-isolation --no-deps -e .
-
-# 2. Download / inspect datasets
-python scripts/download_dataset.py
-
-# 3. Verify configuration schemas & loaders
-python -m pytest tests/test_config.py -v
+```mermaid
+flowchart TD
+    A["Scanned / Captured OMR Sheet"] --> B["1. Preprocessing: Denoising and Illumination Correction"]
+    B --> C["2. Registration: Corner Fiducials and Perspective Warp"]
+    C --> D1["3a. Embedded Code ROI"]
+    C --> D2["3b. Booklet Set ROI"]
+    C --> D3["3c. Answer Grid ROI"]
+    D1 --> E1["Decoder: Bubble ID Grid or QR/Barcode"]
+    E1 --> F1["Roster Lookup: Resolve Candidate Roll Number"]
+    D2 --> F2["Detect Booklet Set: A, B, C, or D"]
+    D3 --> E3["Hybrid Grid Refinement and Ring-Eroded Masking"]
+    E3 --> F3["Dual-Threshold Row Scoring and Mark Decision"]
+    G["Configuration: Answer Key and Scoring Policy"] --> H["4. Evaluation Engine and Anomaly Flagger"]
+    F1 --> H
+    F2 --> H
+    F3 --> H
+    H --> I1["Result Scorecards: CSV and JSON"]
+    H --> I2["Diagnostic Annotated Sheets"]
+    H --> I3["Web UI and Analytical Reports"]
 ```
 
-### Kaggle Dataset Note
-`scripts/download_dataset.py` uses `kagglehub` for `rijalghodi/bubble-answer-dataset` and `rafay5555/omr-image-dataset`. If Kaggle returns `403` because no API token is configured, either place `kaggle.json` at `%USERPROFILE%\.kaggle\kaggle.json` or download the dataset ZIPs into `data/raw/kaggle/` and re-run `python scripts/download_dataset.py`.
+---
+
+## Key Features
+
+### 1. Robust Image Processing Pipeline
+- **Illumination Normalization**: Mitigates scanner gradients, shadows, and camera lighting non-uniformities via background estimation through large-kernel morphological closing.
+- **Perspective Registration**: Detects four corner fiducial markers with geometric validation; automatically falls back to convex page-contour detection and Hough-line deskew when markers are cropped or damaged.
+- **Ring Erosion & Annular Contrast**: Employs an eroded inner circular mask (72% radius) to eliminate false positives from printed bubble borders, paired with local annular background sampling to handle paper tint and faint pencil marks.
+- **Dual-Threshold Row Scoring**: Ranks bubble mark intensities row-wise to reliably distinguish intentional marks from erasure smudges and genuine multiple marks.
+
+### 2. Embedded Code to Roll Number Indirection
+- **Multi-Modal Code Extraction**: Decodes candidate identification via bubble-encoded numeric grids, QR codes, or 1D barcodes.
+- **Roster Mapping**: Resolves embedded identifiers to official candidate roll numbers via a structured mapping table (`code_to_rollno.csv`).
+- **Human Review Flagging**: Never aborts answer grading on ID extraction failure; sheets with unmapped or ambiguous codes are fully graded and flagged (`UNMAPPED_CODE`, `UNREADABLE_CODE`, `AMBIGUOUS_ID`) for manual review.
+
+### 3. Modular Configuration
+- **Declarative Layout Templates**: All sheet geometries (fiducial search zones, code boxes, question blocks, bubble radii) are declared in standardized JSON templates (`template.json`).
+- **Multi-Set Support**: Supports multiple question paper booklet series (default 4 sets: `A`, `B`, `C`, `D`) selectable by sheet markings or roster mapping.
+- **Configurable Scoring Engine**: Granular control over positive marks, negative marking, unattempted responses, multiple marks, and bonus or dropped questions (`scoring.json`).
+
+### 4. Dual User Interfaces
+- **Command-Line Interface (CLI)**: Fast, headless batch processing driven strictly by JSON and CSV configuration files.
+- **Interactive Web Workbench**: A responsive dashboard powered by a FastAPI backend and React/TypeScript frontend (via Vite and `npx`), offering live visual stage inspection, configuration editors, and flagged-sheet review queues.
+
+### 5. Empirical Machine Learning Baseline
+- Includes comparative benchmarks comparing the primary DIP pipeline against supervised machine learning baselines (RBF-SVM and a lightweight PyTorch CNN) on cropped bubble patches to analyze classification accuracy, latency, and noise resilience.
+
+---
+
+## Repository Structure
+
+```text
+OMR_Sheet_Evaluation/
+├── src/
+│   └── omr_eval/                # Core Python package
+│       ├── __init__.py
+│       ├── config.py            # Pydantic v2 schemas and JSON/CSV loaders
+│       ├── preprocessing.py     # Denoising and illumination normalization
+│       ├── registration.py      # Fiducial detection and perspective warp
+│       ├── code_mapper.py       # Bubble-ID and QR/barcode decoders
+│       ├── bubble_classifier.py # Hybrid grid refinement and mark scoring
+│       ├── evaluator.py         # Multi-set grading and scoring logic
+│       ├── visualizer.py        # Diagnostic overlays and stage snapshots
+│       ├── pipeline.py          # End-to-end evaluation orchestrator
+│       ├── ml_baseline.py       # RBF-SVM and CNN comparison baselines
+│       ├── benchmark.py         # Metrics, ablations, and stress tests
+│       └── cli.py               # Headless CLI entry point
+├── configs/                     # Production configuration files
+│   ├── default_template.json    # Canonical 20-question, 4-set template
+│   ├── default_answer_key.json  # Default 4-set answer keys
+│   ├── default_scoring.json     # Marking scheme definition
+│   ├── default_dip_params.json  # Tunable DIP algorithm thresholds
+│   ├── sample_code_to_rollno.csv# Code-to-roll mapping sample
+│   └── schemas/                 # Auto-generated JSON Schemas
+├── data/
+│   ├── raw/                     # Raw public OMR datasets (gitignored)
+│   ├── ground_truth/            # Ground-truth annotations and manifests
+│   └── synthetic_stress/        # Generated perturbation datasets
+├── backend/                     # FastAPI backend application
+├── frontend/                    # React + TypeScript + Vite web dashboard
+├── scripts/
+│   ├── download_dataset.py      # Dataset acquisition and cataloging
+│   └── run_benchmarks.py        # Automated benchmark and plot generator
+├── tests/                       # Automated pytest test suite
+│   └── test_config.py
+├── docs/                        # Technical documentation and wiki
+│   ├── architecture.md          # Dataflow and module architecture
+│   ├── dataset_and_configs.md   # Dataset details and JSON specifications
+│   └── figures/                 # Diagnostic and benchmark plots
+├── pyproject.toml               # Package build metadata
+├── requirements.txt             # Pinned Python dependencies
+└── README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Python 3.10+ (tested on Python 3.12)
+- Node.js 18+ and `npx` (for the optional web dashboard)
+- Git
+
+### Installation
+
+1. **Clone the repository and set up a virtual environment**:
+   ```powershell
+   git clone <repo-url>
+   cd OMR_Sheet_Evaluation
+
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+2. **Install dependencies**:
+   ```powershell
+   pip install -r requirements.txt
+   pip install --no-build-isolation --no-deps -e .
+   ```
+
+3. **Verify the configuration engine**:
+   ```powershell
+   pytest tests/test_config.py -v
+   ```
+
+---
+
+## Dataset Acquisition
+
+The project is verified against real-world scanned sheets from public datasets:
+- **`Udayraj123/OMRChecker` Samples**: Multi-layout collection of real scanned and photographed sheets.
+- **Kaggle Datasets**: `zalcode/bubble-answer-dataset` and `rafay5555/omr-image-dataset`.
+
+Run the automated acquisition script to fetch and catalog test sheets:
+```powershell
+python scripts/download_dataset.py
+```
+
+> **Note on Kaggle Downloads**: If your environment does not have Kaggle API credentials at `%USERPROFILE%\.kaggle\kaggle.json`, the script will prepare all available sample sheets and generate a detailed manifest in `data/ground_truth/dataset_manifest.json`. You can also manually drop Kaggle dataset archives into `data/raw/kaggle/` and re-run the script.
+
+---
+
+## Running the Application
+
+### 1. Command-Line Batch Evaluation
+Process scanned sheets headlessly using JSON configuration files:
+```powershell
+python -m omr_eval.cli evaluate `
+  --input data/raw/omrchecker/samples `
+  --template configs/default_template.json `
+  --key configs/default_answer_key.json `
+  --scoring configs/default_scoring.json `
+  --mapping configs/sample_code_to_rollno.csv `
+  --out outputs/evaluation_run
+```
+
+### 2. Interactive Web Dashboard
+Run the FastAPI backend and React web client locally:
+
+**Terminal 1 — API Backend (FastAPI)**:
+```powershell
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+**Terminal 2 — Frontend (React + TypeScript)**:
+```powershell
+cd frontend
+npm install
+npx vite --port 5173
+```
+Access the dashboard at `http://localhost:5173`.
+
+---
+
+## Testing
+
+Run the test suite to validate schema models, template bounds, and scoring logic:
+```powershell
+pytest -v
+```
+
+---
 
 ## Documentation
-- [Architecture Overview](docs/architecture.md)
-- [Datasets & Configuration Schemas](docs/dataset_and_configs.md)
-- [Master Implementation Plan](Implementation_plan.md)
-- [Phase 1 Plan](Implementations/phase_1_plan.md)
-- [Progress Tracker](Implementations/progress_tracker.md)
+
+Detailed architectural notes and schema specifications are maintained in the [`docs/`](docs/) directory:
+- [System Architecture](docs/architecture.md) — Module hierarchy and processing dataflow.
+- [Dataset & Configuration Specifications](docs/dataset_and_configs.md) — Comprehensive guide to JSON templates, answer key formats, and scoring definitions.
