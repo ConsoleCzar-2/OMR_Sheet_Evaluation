@@ -1,6 +1,7 @@
 ### Navigation
 
 - [Home](Home)
+- [Technical Report](report)
 - [System Architecture](System-Architecture)
 - [DIP Pipeline and Algorithms](DIP-Pipeline-and-Algorithms)
 - [Benchmarks and ML Comparison](Benchmarks-and-ML-Comparison)

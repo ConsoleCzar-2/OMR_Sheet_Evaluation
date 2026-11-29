@@ -20,6 +20,7 @@ Welcome to the documentation wiki for the **OMR Sheet Evaluation System**, a con
 
 | Page | Description |
 | :--- | :--- |
+| [Technical Report](report) | Final assignment report covering assumptions, implemented DIP/ML algorithms, and quantitative performance analysis. |
 | [System Architecture](System-Architecture) | Package structure, module responsibilities, and end-to-end processing flow. |
 | [DIP Pipeline and Algorithms](DIP-Pipeline-and-Algorithms) | Mathematical and algorithmic details of preprocessing, registration, bubble scoring, and ID mapping. |
 | [Benchmarks and ML Comparison](Benchmarks-and-ML-Comparison) | Quantitative ablations, `RBF-SVM` and `TinyOMRCNN` comparison, stress curves, and runtime profiling. |
