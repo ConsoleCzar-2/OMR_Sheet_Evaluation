@@ -1,0 +1,118 @@
+{
+  "dataset": "rafay5555/omr-image-dataset (10 visually transcribed sheets)",
+  "template": "configs/kaggle_omr_20q_template.json",
+  "num_questions": 20,
+  "options": ["A", "B", "C", "D"],
+  "sheets": [
+    {
+      "sheet_id": "Page1",
+      "image_path": "data/raw/kaggle/omr_sheets/Page1.JPG",
+      "notes": "Clean ink marks; Q1 circled + shaded A; Q19 blank.",
+      "answers": {
+        "1": ["A"], "2": ["D"], "3": ["B"], "4": ["B"], "5": ["D"],
+        "6": ["A"], "7": ["C"], "8": ["B"], "9": ["A"], "10": ["B"],
+        "11": ["D"], "12": ["A"], "13": ["D"], "14": ["D"], "15": ["A"],
+        "16": ["D"], "17": ["A"], "18": ["C"], "19": [], "20": ["A"]
+      }
+    },
+    {
+      "sheet_id": "Page2",
+      "image_path": "data/raw/kaggle/omr_sheets/Page2.JPG",
+      "notes": "Clean dark ink fills; Q19 blank.",
+      "answers": {
+        "1": ["D"], "2": ["A"], "3": ["A"], "4": ["B"], "5": ["A"],
+        "6": ["B"], "7": ["C"], "8": ["C"], "9": ["B"], "10": ["B"],
+        "11": ["D"], "12": ["B"], "13": ["B"], "14": ["B"], "15": ["D"],
+        "16": ["D"], "17": ["C"], "18": ["C"], "19": [], "20": ["A"]
+      }
+    },
+    {
+      "sheet_id": "Page4",
+      "image_path": "data/raw/kaggle/omr_sheets/Page4.JPG",
+      "notes": "Sparse answered sheet with ink marks and Q13 multi-marked (B, C).",
+      "answers": {
+        "1": ["A"], "2": [], "3": [], "4": ["B"], "5": ["B"],
+        "6": [], "7": ["B"], "8": [], "9": [], "10": ["B"],
+        "11": ["D"], "12": ["A"], "13": ["B", "C"], "14": ["D"], "15": ["D"],
+        "16": ["C"], "17": ["C"], "18": ["C"], "19": [], "20": []
+      }
+    },
+    {
+      "sheet_id": "Page8",
+      "image_path": "data/raw/kaggle/omr_sheets/Page8.JPG",
+      "notes": "Creased paper + pen streaks near margin + Q13 multi-marked (A, C).",
+      "answers": {
+        "1": ["D"], "2": ["C"], "3": ["A"], "4": ["B"], "5": ["D"],
+        "6": ["D"], "7": ["A"], "8": ["B"], "9": ["A"], "10": ["B"],
+        "11": ["D"], "12": ["C"], "13": ["A", "C"], "14": ["A"], "15": ["C"],
+        "16": ["C"], "17": ["C"], "18": ["C"], "19": ["C"], "20": ["B"]
+      }
+    },
+    {
+      "sheet_id": "Page10",
+      "image_path": "data/raw/kaggle/omr_sheets/Page10.JPG",
+      "notes": "Landscape scan with steep shadow gradient; Q1 A filled, Q2 B light fill, Q3-Q20 blank.",
+      "answers": {
+        "1": ["A"], "2": ["B"], "3": [], "4": [], "5": [],
+        "6": [], "7": [], "8": [], "9": [], "10": [],
+        "11": [], "12": [], "13": [], "14": [], "15": [],
+        "16": [], "17": [], "18": [], "19": [], "20": []
+      }
+    },
+    {
+      "sheet_id": "Page14",
+      "image_path": "data/raw/kaggle/omr_sheets/Page14.JPG",
+      "notes": "Clean ink fills with Q11 and Q15 multi-marked (A, D); Q13, Q17, Q18 blank.",
+      "answers": {
+        "1": ["D"], "2": ["C"], "3": ["A"], "4": ["C"], "5": ["C"],
+        "6": ["A"], "7": ["D"], "8": ["C"], "9": ["D"], "10": ["B"],
+        "11": ["A", "D"], "12": ["C"], "13": [], "14": ["D"], "15": ["A", "D"],
+        "16": ["C"], "17": [], "18": [], "19": ["B"], "20": ["C"]
+      }
+    },
+    {
+      "sheet_id": "Page20",
+      "image_path": "data/raw/kaggle/omr_sheets/Page20.JPG",
+      "notes": "Contains crossed-out/double-marked ambiguities on Q1, Q11, Q13.",
+      "answers": {
+        "1": ["A", "B"], "2": ["C"], "3": ["D"], "4": ["A"], "5": ["B"],
+        "6": ["A"], "7": ["B"], "8": ["C"], "9": ["B"], "10": ["B"],
+        "11": ["A", "C"], "12": ["B"], "13": ["A", "C"], "14": ["C"], "15": ["C"],
+        "16": ["D"], "17": ["B"], "18": ["C"], "19": ["A"], "20": ["C"]
+      }
+    },
+    {
+      "sheet_id": "Page27",
+      "image_path": "data/raw/kaggle/omr_sheets/Page27.JPG",
+      "notes": "Dense pencil fills across all 20 questions.",
+      "answers": {
+        "1": ["A"], "2": ["B"], "3": ["C"], "4": ["D"], "5": ["C"],
+        "6": ["B"], "7": ["B"], "8": ["B"], "9": ["A"], "10": ["B"],
+        "11": ["D"], "12": ["A"], "13": ["B"], "14": ["A"], "15": ["C"],
+        "16": ["C"], "17": ["C"], "18": ["D"], "19": ["C"], "20": ["D"]
+      }
+    },
+    {
+      "sheet_id": "Page35",
+      "image_path": "data/raw/kaggle/omr_sheets/Page35.JPG",
+      "notes": "Pencil fills of moderate contrast across all 20 questions.",
+      "answers": {
+        "1": ["A"], "2": ["D"], "3": ["A"], "4": ["D"], "5": ["C"],
+        "6": ["D"], "7": ["A"], "8": ["C"], "9": ["A"], "10": ["B"],
+        "11": ["D"], "12": ["A"], "13": ["B"], "14": ["A"], "15": ["C"],
+        "16": ["C"], "17": ["A"], "18": ["D"], "19": ["C"], "20": ["D"]
+      }
+    },
+    {
+      "sheet_id": "Page45",
+      "image_path": "data/raw/kaggle/omr_sheets/Page45.JPG",
+      "notes": "Slightly skewed scan with pencil fills of varying faintness and blank questions.",
+      "answers": {
+        "1": ["D"], "2": ["C"], "3": [], "4": [], "5": ["B"],
+        "6": [], "7": ["D"], "8": ["C"], "9": [], "10": ["B"],
+        "11": [], "12": ["C"], "13": ["B"], "14": ["A"], "15": ["C"],
+        "16": ["D"], "17": ["A"], "18": ["B"], "19": [], "20": []
+      }
+    }
+  ]
+}

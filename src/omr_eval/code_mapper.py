@@ -7,7 +7,7 @@ from typing import Literal, Optional
 
 import cv2
 import numpy as np
-from pyzbar.pyzbar import decode as pyzbar_decode
+from pyzbar.pyzbar import ZBarSymbol, decode as pyzbar_decode
 
 from omr_eval.bubble_classifier import BubbleScore, classify_matrix_roi
 from omr_eval.config import CodeMappingEntry, CodeMappingTable, DIPParamsConfig, TemplateConfig
@@ -43,7 +43,10 @@ def _decode_qr_or_barcode_crop(crop_gray: np.ndarray) -> Optional[str]:
 
     for img_var in variants:
         try:
-            results = pyzbar_decode(img_var)
+            results = pyzbar_decode(
+                img_var,
+                symbols=[ZBarSymbol.QRCODE, ZBarSymbol.CODE128, ZBarSymbol.CODE39, ZBarSymbol.EAN13],
+            )
             for res in results:
                 text = res.data.decode("utf-8", errors="ignore").strip()
                 if text:
@@ -68,7 +71,7 @@ def _decode_qr_or_barcode(
     """Try configured QR/barcode ROI first, then expanded header fallback."""
     spec = template.code_region
     h, w = aligned_gray.shape[:2]
-    target_box = spec.qr_box if (spec.mode == "auto" and spec.qr_box is not None) else spec.box
+    target_box = spec.qr_box or spec.box
     x1, y1, x2, y2 = target_box.to_pixels(w, h)
 
     pad_x = max(8, int((x2 - x1) * 0.12))

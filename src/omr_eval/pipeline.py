@@ -70,7 +70,13 @@ def evaluate_sheet(
     timings["preprocessing_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
 
     t1 = time.perf_counter()
-    reg = register_sheet(prep.normalized, prep.gray, prep.oriented_bgr, template)
+    reg = register_sheet(
+        prep.normalized,
+        prep.gray,
+        prep.oriented_bgr,
+        template,
+        enable_registration=params.enable_registration,
+    )
     timings["registration_ms"] = round((time.perf_counter() - t1) * 1000.0, 2)
 
     t2 = time.perf_counter()
@@ -81,7 +87,12 @@ def evaluate_sheet(
     detected_set, set_ambiguous, _, set_scores = classify_set_bubble(
         reg.aligned_gray, template, params
     )
-    q_decisions, full_mask = classify_question_blocks(reg.aligned_gray, template, params)
+    q_decisions, full_mask = classify_question_blocks(
+        reg.aligned_gray,
+        template,
+        params,
+        allow_lattice_discovery=(reg.method_used not in ("fiducials", "page_contour")),
+    )
     timings["classification_ms"] = round((time.perf_counter() - t3) * 1000.0, 2)
 
     t4 = time.perf_counter()

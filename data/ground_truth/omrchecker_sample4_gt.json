@@ -1,0 +1,62 @@
+{
+  "dataset": "Udayraj123/OMRChecker samples/sample4",
+  "template": "configs/omrchecker_sample4_template.json",
+  "num_questions": 11,
+  "options": ["A", "B", "C", "D"],
+  "sheets": [
+    {
+      "sheet_id": "IMG_20201116_143512",
+      "image_path": "data/raw/omrchecker/samples/sample4/IMG_20201116_143512.jpg",
+      "notes": "Full paper visible on desk; page_contour alignment succeeds cleanly.",
+      "answers": {
+        "1": ["B"],
+        "2": ["D"],
+        "3": ["C"],
+        "4": ["B"],
+        "5": ["D"],
+        "6": ["C"],
+        "7": ["B", "C"],
+        "8": ["A"],
+        "9": ["C"],
+        "10": ["D"],
+        "11": ["C"]
+      }
+    },
+    {
+      "sheet_id": "IMG_20201116_150717658",
+      "image_path": "data/raw/omrchecker/samples/sample4/IMG_20201116_150717658.jpg",
+      "notes": "Same physical answer sheet framed off-center with dark desk left margin; expected ALIGNMENT_LOW_CONFIDENCE.",
+      "answers": {
+        "1": ["B"],
+        "2": ["D"],
+        "3": ["C"],
+        "4": ["B"],
+        "5": ["D"],
+        "6": ["C"],
+        "7": ["B", "C"],
+        "8": ["A"],
+        "9": ["C"],
+        "10": ["D"],
+        "11": ["C"]
+      }
+    },
+    {
+      "sheet_id": "IMG_20201116_150750830",
+      "image_path": "data/raw/omrchecker/samples/sample4/IMG_20201116_150750830.jpg",
+      "notes": "Different filled sheet framed off-center on dark desk; tests registration fallback and review flagging.",
+      "answers": {
+        "1": ["A"],
+        "2": [],
+        "3": ["D"],
+        "4": ["C"],
+        "5": ["A", "C"],
+        "6": ["A"],
+        "7": ["D"],
+        "8": ["B"],
+        "9": ["C"],
+        "10": ["D"],
+        "11": ["D"]
+      }
+    }
+  ]
+}

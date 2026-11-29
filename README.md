@@ -53,8 +53,8 @@ flowchart TD
 - **Command-Line Interface (CLI)**: Fast, headless batch processing driven strictly by JSON and CSV configuration files.
 - **Interactive Web Workbench**: A responsive dashboard powered by a FastAPI backend and React/TypeScript frontend (via Vite and `npx`), offering live visual stage inspection, configuration editors, and flagged-sheet review queues.
 
-### 5. Empirical Machine Learning Baseline
-- Includes comparative benchmarks comparing the primary DIP pipeline against supervised machine learning baselines (RBF-SVM and a lightweight PyTorch CNN) on cropped bubble patches to analyze classification accuracy, latency, and noise resilience.
+### 5. Empirical Machine Learning Baseline & Benchmark Suite
+- Benchmarks the primary classical DIP pipeline head-to-head against a scaled `RBF-SVM` (`PCA + HOG + Radial`) and a lightweight 3-block PyTorch CNN (`TinyOMRCNN`) trained on Kaggle bubble patches, alongside 4-stage ablations, 5-axis degradation curves, embedded-code failure audits, and per-stage CPU latency profiling.
 
 ---
 
@@ -69,35 +69,26 @@ OMR_Sheet_Evaluation/
 │       ├── preprocessing.py     # Denoising and illumination normalization
 │       ├── registration.py      # Fiducial detection and perspective warp
 │       ├── code_mapper.py       # Bubble-ID and QR/barcode decoders
-│       ├── bubble_classifier.py # Hybrid grid refinement and mark scoring
+│       ├── bubble_classifier.py # Hybrid grid/lattice refinement and mark scoring
 │       ├── evaluator.py         # Multi-set grading and scoring logic
 │       ├── visualizer.py        # Diagnostic overlays and stage snapshots
 │       ├── pipeline.py          # End-to-end evaluation orchestrator
-│       ├── ml_baseline.py       # RBF-SVM and CNN comparison baselines
-│       ├── benchmark.py         # Metrics, ablations, and stress tests
-│       └── cli.py               # Headless CLI entry point
-├── configs/                     # Production configuration files
-│   ├── default_template.json    # Canonical 20-question, 4-set template
-│   ├── default_answer_key.json  # Default 4-set answer keys
-│   ├── default_scoring.json     # Marking scheme definition
-│   ├── default_dip_params.json  # Tunable DIP algorithm thresholds
-│   ├── sample_code_to_rollno.csv# Code-to-roll mapping sample
-│   └── schemas/                 # Auto-generated JSON Schemas
+│       ├── ml_baseline.py       # RBF-SVM and PyTorch TinyOMRCNN comparison baselines
+│       ├── benchmark.py         # Metrics, ablations, stress tests, and plots
+│       └── cli.py               # Headless CLI entry point (evaluate & benchmark)
+├── configs/                     # Production JSON templates, keys, scoring rules, and schemas
+├── models/                      # Tracked RBF-SVM (.joblib), TinyOMRCNN (.pt), and training metrics
 ├── data/
 │   ├── raw/                     # Raw public OMR datasets (gitignored)
-│   ├── ground_truth/            # Ground-truth annotations and manifests
-│   └── synthetic_stress/        # Generated perturbation datasets
-├── backend/                     # FastAPI backend application
-├── frontend/                    # React + TypeScript + Vite web dashboard
+│   ├── ground_truth/            # Ground-truth annotations, sheet labels, and manifests
+│   └── synthetic_stress/        # Generated perturbation datasets (gitignored)
+├── backend/                     # FastAPI backend application (Phase 4)
+├── frontend/                    # React + TypeScript + Vite web dashboard (Phase 4)
 ├── scripts/
 │   ├── download_dataset.py      # Dataset acquisition and cataloging
 │   └── run_benchmarks.py        # Automated benchmark and plot generator
-├── tests/                       # Automated pytest test suite
-│   └── test_config.py
-├── docs/                        # Technical documentation and wiki
-│   ├── architecture.md          # Dataflow and module architecture
-│   ├── dataset_and_configs.md   # Dataset details and JSON specifications
-│   └── figures/                 # Diagnostic and benchmark plots
+├── tests/                       # Automated pytest unit and CLI integration tests (20/20 passing)
+├── docs/                        # GitHub Wiki documentation and exported figures (docs/figures/)
 ├── pyproject.toml               # Package build metadata
 ├── requirements.txt             # Pinned Python dependencies
 └── README.md
@@ -166,7 +157,14 @@ python -m omr_eval.cli evaluate `
   --out outputs/evaluation_run
 ```
 
-### 2. Interactive Web Dashboard
+### 2. Automated Benchmarks, ML/CNN Baselines, and Figures
+Train/load the `RBF-SVM` and `TinyOMRCNN` baselines, run ablations, stress curves, and runtime profiling, and export charts to `docs/figures/`:
+```powershell
+python scripts/run_benchmarks.py --out docs/figures --summary-out outputs/benchmarks/benchmark_summary.json
+```
+*(Pass `--skip-train` or use `python -m omr_eval.cli benchmark --skip-train` to reuse cached weights in `models/`.)*
+
+### 3. Interactive Web Dashboard (Phase 4 Target)
 Run the FastAPI backend and React web client locally:
 
 **Terminal 1 — API Backend (FastAPI)**:
@@ -198,6 +196,7 @@ pytest -v
 Detailed architectural notes, DIP algorithms, dataset references, and CLI specifications are maintained in [`docs/`](docs/) (which also syncs to the GitHub Wiki):
 - [Wiki Home](docs/Home.md) — Overview and wiki navigation index.
 - [System Architecture](docs/System-Architecture.md) — Module hierarchy and processing dataflow.
-- [DIP Pipeline and Algorithms](docs/DIP-Pipeline-and-Algorithms.md) — Illumination normalization, 3-tier registration, ring erosion, and dual-threshold scoring.
+- [DIP Pipeline and Algorithms](docs/DIP-Pipeline-and-Algorithms.md) — Illumination normalization, 3-tier registration, ring erosion, lattice recovery, and dual-threshold scoring.
+- [Benchmarks and ML Comparison](docs/Benchmarks-and-ML-Comparison.md) — Quantitative ablations, `RBF-SVM` and `TinyOMRCNN` comparisons, stress curves, and runtime profiling.
 - [Dataset and Configuration Guide](docs/Dataset-and-Configuration-Guide.md) — Datasets and JSON/CSV configuration schemas.
 - [CLI and Output Reference](docs/CLI-and-Output-Reference.md) — Command-line flags, exported CSV/JSON schemas, and review flags.

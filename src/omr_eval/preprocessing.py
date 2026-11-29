@@ -173,6 +173,18 @@ def preprocess_image(
     """Run full preprocessing pipeline: load -> orient -> denoise -> illumination normalize."""
     original_bgr = load_image(source)
     oriented_bgr, rot_deg = normalize_orientation(original_bgr, template)
+
+    # Downsample oversized multi-megapixel captures while preserving plenty of resolution for registration
+    oh, ow = oriented_bgr.shape[:2]
+    max_target = int(round(max(template.canonical_width, template.canonical_height) * 1.25))
+    if max(oh, ow) > int(max_target * 1.10):
+        scale_down = max_target / float(max(oh, ow))
+        oriented_bgr = cv2.resize(
+            oriented_bgr,
+            (max(32, int(round(ow * scale_down))), max(32, int(round(oh * scale_down)))),
+            interpolation=cv2.INTER_AREA,
+        )
+
     gray = cv2.cvtColor(oriented_bgr, cv2.COLOR_BGR2GRAY)
     denoised = denoise_image(gray, dip_params.denoise_method, dip_params.denoise_ksize)
 

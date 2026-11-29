@@ -33,6 +33,26 @@ python -m omr_eval.cli evaluate `
 
 ---
 
+## `benchmark` Subcommand Usage
+
+Trains or loads cached `RBF-SVM` and `TinyOMRCNN` baselines, executes the 4-config DIP ablation, 5-axis stress tests, embedded-code audit, and runtime profiling, and exports all 7 charts plus JSON/CSV reports:
+
+```powershell
+python -m omr_eval.cli benchmark `
+  --out docs/figures `
+  --summary-out outputs/benchmarks/benchmark_summary.json `
+  --models-dir models `
+  [--skip-train]
+```
+
+Or run the formatted benchmark summary script:
+
+```powershell
+python scripts/run_benchmarks.py --out docs/figures --summary-out outputs/benchmarks/benchmark_summary.json
+```
+
+---
+
 ## Generated Output Artifacts
 
 Running `evaluate` writes the following files into `--out`:

@@ -1,0 +1,540 @@
+{
+  "dataset_stats": {
+    "root": "C:\\Users\\ABHIRUP\\Documents\\CST IIESTS\\7th Semester\\Digital Image Processing\\OMR_Sheet_Evaluation\\data\\raw\\kaggle\\bubble_dataset",
+    "splits": {
+      "train": {
+        "total": 489,
+        "counts_4class": {
+          "default": 126,
+          "filled": 120,
+          "crossed": 99,
+          "invalid": 144
+        },
+        "counts_binary_default_vs_filled": {
+          "unmarked": 126,
+          "marked": 120
+        }
+      },
+      "valid": {
+        "total": 128,
+        "counts_4class": {
+          "default": 39,
+          "filled": 30,
+          "crossed": 38,
+          "invalid": 21
+        },
+        "counts_binary_default_vs_filled": {
+          "unmarked": 39,
+          "marked": 30
+        }
+      },
+      "test": {
+        "total": 39,
+        "counts_4class": {
+          "default": 7,
+          "filled": 9,
+          "crossed": 16,
+          "invalid": 7
+        },
+        "counts_binary_default_vs_filled": {
+          "unmarked": 7,
+          "marked": 9
+        }
+      }
+    },
+    "multilabel_resolved_count": 4
+  },
+  "training": {
+    "loaded_from_cache": true
+  },
+  "cnn_4class_history": {
+    "train_loss": [
+      1.2018,
+      0.8672,
+      0.6522,
+      0.5805,
+      0.409,
+      0.3628,
+      0.3195,
+      0.2794,
+      0.3091,
+      0.2596,
+      0.1988,
+      0.1881,
+      0.1754,
+      0.1556,
+      0.1764,
+      0.1382,
+      0.1552,
+      0.1412,
+      0.1339,
+      0.1283,
+      0.1445,
+      0.1437,
+      0.1097,
+      0.1152,
+      0.1022,
+      0.1003,
+      0.1295,
+      0.1006,
+      0.0977,
+      0.1031,
+      0.1092,
+      0.1016,
+      0.1045,
+      0.1082,
+      0.0989
+    ],
+    "valid_loss": [
+      1.4757,
+      0.6728,
+      0.3678,
+      0.3252,
+      0.2518,
+      0.2664,
+      0.2427,
+      0.2853,
+      0.2882,
+      0.2318,
+      0.2634,
+      0.1563,
+      0.1628,
+      0.1732,
+      0.2039,
+      0.1597,
+      0.1294,
+      0.1519,
+      0.1405,
+      0.1595,
+      0.1718,
+      0.1518,
+      0.1192,
+      0.1205,
+      0.1336,
+      0.1491,
+      0.1379,
+      0.1294,
+      0.1327,
+      0.136,
+      0.1381,
+      0.1457,
+      0.1392,
+      0.1389,
+      0.143
+    ],
+    "valid_acc": [
+      0.1641,
+      0.7969,
+      0.9297,
+      0.9531,
+      0.9453,
+      0.9531,
+      0.9297,
+      0.9219,
+      0.9375,
+      0.9453,
+      0.9297,
+      0.9688,
+      0.9688,
+      0.9688,
+      0.9375,
+      0.9688,
+      0.9766,
+      0.9609,
+      0.9609,
+      0.9688,
+      0.9609,
+      0.9688,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766,
+      0.9766
+    ],
+    "valid_macro_f1": [
+      0.0705,
+      0.7969,
+      0.936,
+      0.9549,
+      0.9445,
+      0.952,
+      0.9309,
+      0.9218,
+      0.9342,
+      0.9458,
+      0.9321,
+      0.9703,
+      0.9703,
+      0.9703,
+      0.9327,
+      0.9703,
+      0.9778,
+      0.959,
+      0.9597,
+      0.9703,
+      0.9637,
+      0.9703,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778,
+      0.9778
+    ]
+  },
+  "cnn_binary_history": {
+    "train_loss": [
+      0.6122,
+      0.3984,
+      0.3142,
+      0.2192,
+      0.2129,
+      0.1714,
+      0.2166,
+      0.1557,
+      0.1903,
+      0.1535,
+      0.1535,
+      0.1273,
+      0.1312,
+      0.1405,
+      0.106,
+      0.1154,
+      0.1289,
+      0.116,
+      0.1198,
+      0.1357,
+      0.1363,
+      0.1062,
+      0.1124,
+      0.1243,
+      0.128,
+      0.1074,
+      0.1145,
+      0.1081,
+      0.1159,
+      0.1093,
+      0.1346,
+      0.1145,
+      0.1052,
+      0.1049,
+      0.1165
+    ],
+    "valid_loss": [
+      0.6629,
+      0.637,
+      0.3534,
+      0.1819,
+      0.163,
+      0.3522,
+      0.2845,
+      0.2512,
+      0.2289,
+      0.5003,
+      0.5877,
+      0.5185,
+      0.3627,
+      0.3661,
+      0.4258,
+      0.396,
+      0.3282,
+      0.3711,
+      0.3046,
+      0.3232,
+      0.3825,
+      0.3989,
+      0.4372,
+      0.3555,
+      0.2999,
+      0.2802,
+      0.3076,
+      0.3545,
+      0.3654,
+      0.3914,
+      0.4074,
+      0.4084,
+      0.3991,
+      0.3895,
+      0.3995
+    ],
+    "valid_acc": [
+      0.4348,
+      0.4638,
+      0.8696,
+      0.942,
+      0.9565,
+      0.8841,
+      0.942,
+      0.9565,
+      0.9565,
+      0.913,
+      0.913,
+      0.913,
+      0.942,
+      0.942,
+      0.942,
+      0.942,
+      0.9565,
+      0.942,
+      0.9565,
+      0.9565,
+      0.942,
+      0.942,
+      0.9275,
+      0.942,
+      0.9565,
+      0.9565,
+      0.9565,
+      0.942,
+      0.942,
+      0.942,
+      0.942,
+      0.942,
+      0.942,
+      0.942,
+      0.942
+    ],
+    "valid_macro_f1": [
+      0.303,
+      0.3581,
+      0.8695,
+      0.9405,
+      0.9556,
+      0.8783,
+      0.9405,
+      0.9556,
+      0.9556,
+      0.9098,
+      0.9098,
+      0.9098,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9556,
+      0.9405,
+      0.9556,
+      0.9556,
+      0.9405,
+      0.9405,
+      0.9253,
+      0.9405,
+      0.9556,
+      0.9556,
+      0.9556,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405,
+      0.9405
+    ]
+  },
+  "patch_test_4class": [
+    {
+      "model_name": "RBF-SVM",
+      "task": "4class_patch",
+      "dataset_name": "kaggle_bubble_test",
+      "num_samples": 39,
+      "class_names": [
+        "default",
+        "filled",
+        "crossed",
+        "invalid"
+      ],
+      "accuracy": 0.9231,
+      "macro_precision": 0.925,
+      "macro_recall": 0.933,
+      "macro_f1": 0.92,
+      "positive_f1": null,
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "latency_ms_per_patch": 0.4302,
+      "latency_ms_per_80_bubbles": 34.41,
+      "extra": {}
+    },
+    {
+      "model_name": "TinyOMRCNN",
+      "task": "4class_patch",
+      "dataset_name": "kaggle_bubble_test",
+      "num_samples": 39,
+      "class_names": [
+        "default",
+        "filled",
+        "crossed",
+        "invalid"
+      ],
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "positive_f1": null,
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "latency_ms_per_patch": 0.1854,
+      "latency_ms_per_80_bubbles": 14.83,
+      "extra": {}
+    }
+  ],
+  "patch_test_binary": [
+    {
+      "model_name": "Classical DIP",
+      "task": "binary_patch",
+      "dataset_name": "kaggle_bubble_test (default vs filled)",
+      "num_samples": 16,
+      "class_names": [
+        "unmarked",
+        "marked"
+      ],
+      "accuracy": 0.6875,
+      "macro_precision": 0.7917,
+      "macro_recall": 0.7222,
+      "macro_f1": 0.6761,
+      "positive_f1": 0.6154,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "latency_ms_per_patch": 3.22,
+      "latency_ms_per_80_bubbles": 257.6,
+      "extra": {
+        "threshold_t_mid": 0.29,
+        "mean_score_unmarked": 0.0628,
+        "mean_score_marked": 0.2706
+      }
+    },
+    {
+      "model_name": "RBF-SVM",
+      "task": "binary_patch",
+      "dataset_name": "kaggle_bubble_test (default vs filled)",
+      "num_samples": 16,
+      "class_names": [
+        "unmarked",
+        "marked"
+      ],
+      "accuracy": 0.9375,
+      "macro_precision": 0.9375,
+      "macro_recall": 0.9444,
+      "macro_f1": 0.9373,
+      "positive_f1": 0.9412,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "latency_ms_per_patch": 0.6073,
+      "latency_ms_per_80_bubbles": 48.58,
+      "extra": {}
+    },
+    {
+      "model_name": "TinyOMRCNN",
+      "task": "binary_patch",
+      "dataset_name": "kaggle_bubble_test (default vs filled)",
+      "num_samples": 16,
+      "class_names": [
+        "unmarked",
+        "marked"
+      ],
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "positive_f1": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "latency_ms_per_patch": 0.1293,
+      "latency_ms_per_80_bubbles": 10.34,
+      "extra": {}
+    }
+  ],
+  "checkpoints": {
+    "svm_4class": "models\\svm_bubble_4class.joblib",
+    "svm_binary": "models\\svm_bubble_binary.joblib",
+    "cnn_4class": "models\\tiny_cnn_4class.pt",
+    "cnn_binary": "models\\tiny_cnn_binary.pt"
+  }
+}

@@ -146,10 +146,11 @@ def _detect_corner_fiducials(
         cx = moments["m10"] / moments["m00"]
         cy = moments["m01"] / moments["m00"]
 
-        # Bonus for concentric bullseye child contour or high solidity square
-        has_child = hier[idx][2] != -1
+        # Bonus only for genuine concentric bullseye markers (nested inner dot: child has child)
+        child_idx = hier[idx][2]
+        has_bullseye = child_idx != -1 and hier[child_idx][2] != -1
         aspect_score = 1.0 - min(abs(1.0 - aspect), 0.9)
-        quality = solidity * aspect_score + (0.35 if has_child else 0.0)
+        quality = solidity * aspect_score + (0.25 if has_bullseye else 0.0)
         candidates.append((cx, cy, quality))
 
     if len(candidates) < 4:
@@ -165,7 +166,7 @@ def _detect_corner_fiducials(
             if dx > search_rx or dy > search_ry:
                 continue
             dist_norm = float(np.hypot(dx / max(search_rx, 1.0), dy / max(search_ry, 1.0)))
-            score = qual - 0.6 * dist_norm
+            score = qual - 1.25 * dist_norm
             if score > best_score:
                 best_score = score
                 best_pt = np.array([cx, cy], dtype=np.float32)
@@ -199,12 +200,17 @@ def _detect_page_contour(raw_gray: np.ndarray) -> Optional[np.ndarray]:
     cnts_edge, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     candidates.extend(cnts_edge)
 
-    # Branch B: Otsu bright sheet mask
+    # Branch B: Otsu bright sheet mask (1-px dark frame closes polygons when 1 paper edge touches image frame)
     _, bright_mask = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     bright_mask = cv2.morphologyEx(
         bright_mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (7, 7))
     )
-    cnts_otsu, _ = cv2.findContours(bright_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if float(np.mean(bright_mask > 0)) < 0.85:
+        bright_framed = cv2.copyMakeBorder(bright_mask, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)
+        cnts_otsu, _ = cv2.findContours(bright_framed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cnts_otsu = [np.clip(c - 1, [0, 0], [w - 1, h - 1]) for c in cnts_otsu]
+    else:
+        cnts_otsu, _ = cv2.findContours(bright_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     candidates.extend(cnts_otsu)
 
     best_quad: Optional[np.ndarray] = None
@@ -212,14 +218,19 @@ def _detect_page_contour(raw_gray: np.ndarray) -> Optional[np.ndarray]:
 
     for cnt in sorted(candidates, key=cv2.contourArea, reverse=True)[:15]:
         area = float(cv2.contourArea(cnt))
-        if area < img_area * 0.28 or area > img_area * 0.985:
+        if area < img_area * 0.25 or area > img_area * 0.985:
             continue
         peri = cv2.arcLength(cnt, True)
-        approx = cv2.approxPolyDP(cnt, 0.025 * peri, True)
-        if len(approx) != 4:
+        approx = None
+        for eps_f in (0.025, 0.035):
+            cand_approx = cv2.approxPolyDP(cnt, eps_f * peri, True)
+            if len(cand_approx) == 4:
+                approx = cand_approx
+                break
+        if approx is None:
             continue
         ordered = order_corners(approx.reshape(4, 2))
-        if not _is_valid_quad(ordered, w, h, min_span_ratio=0.45):
+        if not _is_valid_quad(ordered, w, h, min_span_ratio=0.35):
             continue
         if area > best_area:
             best_area = area
@@ -284,11 +295,30 @@ def register_sheet(
     raw_gray: np.ndarray,
     oriented_bgr: np.ndarray,
     template: TemplateConfig,
+    enable_registration: bool = True,
 ) -> RegistrationResult:
     """Align OMR sheet to canonical dimensions using a 3-tier registration cascade."""
     w_out = template.canonical_width
     h_out = template.canonical_height
     h_in, w_in = normalized_gray.shape[:2]
+
+    if not enable_registration:
+        interp = cv2.INTER_AREA if (w_in > w_out or h_in > h_out) else cv2.INTER_LINEAR
+        aligned_gray = cv2.resize(normalized_gray, (w_out, h_out), interpolation=interp)
+        aligned_bgr = cv2.resize(oriented_bgr, (w_out, h_out), interpolation=interp)
+        src_corners = np.array(
+            [[0.0, 0.0], [w_in - 1.0, 0.0], [w_in - 1.0, h_in - 1.0], [0.0, h_in - 1.0]],
+            dtype=np.float32,
+        )
+        return RegistrationResult(
+            aligned_gray=aligned_gray,
+            aligned_bgr=aligned_bgr,
+            method_used="bypassed",
+            src_corners=src_corners,
+            skew_angle_deg=0.0,
+            confidence=0.25,
+            flags=[],
+        )
 
     # Tier 1: Corner fiducial markers
     fid_corners = _detect_corner_fiducials(normalized_gray, template)

@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 from typing import Optional
 
+from omr_eval.benchmark import run_full_benchmark_suite
 from omr_eval.config import (
     AnswerKeyConfig,
     CodeMappingTable,
@@ -55,6 +56,34 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Export intermediate DIP stage PNGs for each evaluated sheet.",
     )
+
+    bench_cmd = subparsers.add_parser(
+        "benchmark",
+        help="Train/load ML & CNN baselines, run ablation/stress benchmarks, and export charts.",
+    )
+    bench_cmd.add_argument(
+        "--out",
+        required=False,
+        default="docs/figures",
+        help="Output directory for generated Matplotlib/Seaborn figures.",
+    )
+    bench_cmd.add_argument(
+        "--summary-out",
+        required=False,
+        default="outputs/benchmarks/benchmark_summary.json",
+        help="Path to write JSON benchmark summary.",
+    )
+    bench_cmd.add_argument(
+        "--models-dir",
+        required=False,
+        default="models",
+        help="Directory to load/save trained SVM and PyTorch CNN checkpoints.",
+    )
+    bench_cmd.add_argument(
+        "--skip-train",
+        action="store_true",
+        help="Reuse existing model checkpoints in --models-dir if present.",
+    )
     return parser
 
 
@@ -98,6 +127,17 @@ def main(argv: Optional[list[str]] = None) -> int:
                 f"set={ev.booklet_set} score={ev.total_score}/{ev.max_possible_score} "
                 f"flags={ev.flags}"
             )
+        return 0
+
+    if args.command == "benchmark":
+        summary = run_full_benchmark_suite(
+            figures_dir=args.out,
+            summary_out=args.summary_out,
+            models_dir=args.models_dir,
+            skip_train=args.skip_train,
+        )
+        print(f"Benchmark summary saved -> {Path(args.summary_out).resolve()}")
+        print(f"Generated {len(summary['figures'])} figure(s) -> {Path(args.out).resolve()}")
         return 0
 
     return 1

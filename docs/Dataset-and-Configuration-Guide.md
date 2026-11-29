@@ -10,6 +10,10 @@
 - **Source**: `https://github.com/Udayraj123/OMRChecker` (`samples/`).
 - **Local Path**: `data/raw/omrchecker/samples/` (`38` images across multiple layouts, including tilted mobile camera captures like `sample4/IMG_20201116_143512.jpg` with bullseye fiducial markers and multi-marked questions).
 
+### Verified Sheet Ground Truths (`data/ground_truth/`)
+- `data/ground_truth/kaggle_omr_10sheets_gt.json`: Transcribed ground-truth responses for `10` diverse `rafay5555/omr-image-dataset` scans (`Page1`, `Page2`, `Page4`, `Page8`, `Page10`, `Page14`, `Page20`, `Page27`, `Page35`, `Page45` — `200` questions / `800` bubbles), including creased, faint-pencil, multi-marked, crossed-out, and shadow-split examples.
+- `data/ground_truth/omrchecker_sample4_gt.json`: Verified ground-truth labels for all `3` real mobile camera sheets in `Udayraj123/OMRChecker/samples/sample4` (`33` questions / `132` bubbles).
+
 ### Acquisition and Manifest
 ```powershell
 python scripts/download_dataset.py
@@ -41,7 +45,7 @@ Defines multiple question paper sets (default 4 sets: `A`, `B`, `C`, `D`), `defa
 - `bonus_marks`: Marks awarded for `bonus_questions`.
 
 ### `DIPParamsConfig` (`configs/default_dip_params.json`)
-Controls denoising, morphological illumination correction (`illumination_kernel_factor: 2.8`), adaptive binarization (`adaptive_method: "gaussian"`, `adaptive_block_size: 51`, `adaptive_c: 18.0`), inner mask shrink (`0.65`), annular background ratios (`1.15–1.45`), feature weights (`0.15` fill ratio / `0.85` intensity drop), and dual-threshold boundaries (`t_low: 0.22`, `t_mid: 0.29`, `t_high: 0.35`, `delta_margin: 0.10`, `delta_faint: 0.20`).
+Controls denoising, morphological illumination correction (`illumination_norm: true`, `illumination_kernel_factor: 2.8`), registration/lattice toggles (`enable_registration: true`, `enable_hybrid_refinement: true`, `enable_lattice_recovery: true`), adaptive binarization (`adaptive_method: "gaussian"`, `adaptive_block_size: 51`, `adaptive_c: 18.0`), inner mask shrink (`0.65`), annular background ratios (`1.15–1.45`), feature weights (`0.15` fill ratio / `0.85` intensity drop), and dual-threshold boundaries (`t_low: 0.22`, `t_mid: 0.29`, `t_high: 0.35`, `delta_margin: 0.10`, `delta_faint: 0.20`).
 
 ### `CodeMappingTable` (`configs/sample_code_to_rollno.csv`)
 Maps decoded sheet identifiers to candidate records (`sheet_code,roll_no,candidate_name,booklet_set`).

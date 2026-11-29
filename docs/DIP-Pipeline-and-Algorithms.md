@@ -11,6 +11,7 @@ Camera captures and mixed scanner exports frequently store 90-degree rotations e
 1. `PIL.ImageOps.exif_transpose` normalizes EXIF orientation tags before converting to BGR.
 2. If image aspect conflicts with `TemplateConfig` orientation (`canonical_height > canonical_width` vs. `w > 1.12 * h`), the image is rotated both `90° CW` and `90° CCW`.
 3. Rather than raw ink density (which can be misled by large handwritten feedback boxes), `_score_question_region_ink` counts circular bubble-like contours inside `template.question_blocks` to select the upright orientation deterministically.
+4. Multi-megapixel mobile photos exceeding `1.35x` the canonical canvas size (e.g., 13MP `OMRChecker/sample4` captures) are proportionally downsampled via `cv2.INTER_AREA` to `~1.25x` canonical resolution before denoising and registration, cutting mobile latency by ~46% (`546 ms -> 294 ms/sheet`).
 
 ### 1.2 Denoising and Fast Morphological Illumination Normalization
 Uneven lighting and scanner shadows break global thresholding. To normalize reflectance:
@@ -35,7 +36,7 @@ flowchart LR
     C -- "No" --> D["Tier 3: Hough-Line Median Skew Affine Deskew + Resize"]
 ```
 
-- **Tier 1 (Corner Fiducials)**: Searches four corner regions around `fiducials.target_box` (or default outer `3%` margins) for high-solidity square or concentric bullseye contours (`cv2.RETR_TREE` child bonus), orders `[TL, TR, BR, BL]`, validates convexity and spatial span (`>= 35%`), and applies `cv2.getPerspectiveTransform`.
+- **Tier 1 (Corner Fiducials)**: Searches four corner regions around `fiducials.target_box` (or default outer `3%` margins) for high-solidity square or true nested concentric bullseye contours (requiring grandchild contour depth `>= 2` so hollow/printed option bubbles or QR finder edges never steal fiducial priority), weights corner proximity heavily, validates convexity and spatial span (`>= 35%`), and applies `cv2.getPerspectiveTransform`.
 - **Tier 2 (Outer Page Contour)**: When sheets lack corner fiducials or lie on a dark surface (e.g., `OMRChecker/sample4` mobile captures), Canny edges and Otsu bright-sheet masks extract the largest convex quadrilateral (`28%–98.5%` of image area) and warp it to the full canonical frame.
 - **Tier 3 (Hough-Line Deskew)**: For borderless scans (`rafay5555/omr-image-dataset`), `cv2.HoughLinesP` aggregates horizontal and vertical segment angles folded into `[-20°, +20°]`, takes a length-weighted median skew angle, rotates the frame, and flags `ALIGNMENT_LOW_CONFIDENCE` if line spread is noisy.
 
@@ -43,10 +44,11 @@ flowchart LR
 
 ## 3. Hybrid Bubble Localization and Mark Scoring (`bubble_classifier.py`)
 
-### 3.1 Hybrid Grid Refinement
-Nominal grid centers `(cx, cy)` inside each `QuestionBlockSpec.box` are refined locally in two steps:
+### 3.1 Hybrid Grid Refinement and 2D Affine Lattice Recovery
+Nominal grid centers `(cx, cy)` inside each `QuestionBlockSpec.box` are refined automatically using two complementary classical DIP mechanisms:
 1. **Bounded 1D Projection Alignment**: Horizontal and vertical dark-pixel projections of the adaptive binary ROI are cross-correlated with synthetic Gaussian peaks at nominal coordinates. Shifts are strictly clamped (`<= 0.40 * cell_step`) to prevent periodic-grid row aliasing.
 2. **Circular Contour Snapping**: Individual bubble centers snap within `0.65 * r` to nearby circular contours (`0.65 <= aspect <= 1.45`) to absorb local paper stretch.
+3. **2D Affine Contour Lattice Recovery (for Borderless Zoom/Pan Scans)**: When a sheet could not be homography-warped by Tier 1 or Tier 2 (`hough_deskew` / `bypassed` and `enable_lattice_recovery=True`), `_discover_contour_lattice` searches an expanded margin (`±11%` width, `±10%` height) for circular contours, fits equidistant column X peaks and row Y progressions, validates `>= 55%` lattice node support, fits a least-squares 2D linear plane `(cx(r, c), cy(r, c))`, and applies a per-row median Y offset (`row_dy`) plus `0.65 * r` fine contour snapping to absorb residual barrel distortion at top/bottom rows.
 
 ### 3.2 Ring Erosion and 80th-Percentile Annular Intensity Drop
 Real OMR sheets (both `OMRChecker/sample4` and `rafay5555/omr-image-dataset`) print option letters (`A`, `B`, `C`, `D`) directly inside empty circles. To separate printed glyphs from genuine pencil/pen shading:

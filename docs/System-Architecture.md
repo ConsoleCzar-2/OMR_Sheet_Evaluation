@@ -36,7 +36,9 @@ flowchart TD
 | `src/omr_eval/evaluator.py` | Booklet set resolution (`A..D`), positive/negative/dropped/bonus grading, and review tagging. | `QuestionEvaluation`, `SheetEvaluation` |
 | `src/omr_eval/visualizer.py` | Color-coded bubble overlays, diagnostic header banners, and grid/stage inspection renders. | `render_annotated_sheet`, `render_grid_overlay` |
 | `src/omr_eval/pipeline.py` | End-to-end single-sheet and batch orchestration with stage-wise millisecond profiling. | `PipelineOutput`, `evaluate_sheet`, `evaluate_batch` |
-| `src/omr_eval/cli.py` | Strict JSON-configured command-line entry point (`python -m omr_eval.cli`). | `evaluate` subcommand |
+| `src/omr_eval/ml_baseline.py` | Standardized `28x28` patch preprocessing, `SVMBubbleClassifier`, `TinyOMRCNN` PyTorch trainer, and zero-shot sheet evaluator. | `SVMBubbleClassifier`, `CNNBubbleClassifier`, `ClassificationMetrics` |
+| `src/omr_eval/benchmark.py` | Synthetic sheet renderer, 5-axis perturbation suite, 4-config ablation runner, runtime profiler, and 7-figure exporter. | `run_full_benchmark_suite` |
+| `src/omr_eval/cli.py` | Strict JSON-configured command-line entry point (`python -m omr_eval.cli`). | `evaluate` and `benchmark` subcommands |
 
 ---
 
@@ -46,12 +48,13 @@ flowchart TD
 OMR_Sheet_Evaluation/
 ├── configs/                 # Production JSON templates, keys, scoring rules, and schemas
 ├── data/
-│   ├── ground_truth/        # Dataset manifest and code-to-rollno test mappings
+│   ├── ground_truth/        # Dataset manifest, code-to-rollno maps, and verified sheet ground truths
 │   ├── raw/                 # Downloaded Kaggle and OMRChecker datasets (gitignored)
-│   └── synthetic_stress/    # Perturbed evaluation fixtures
-├── docs/                    # Wiki documentation and benchmark figures
-├── scripts/                 # Dataset download and benchmark utilities
-├── src/omr_eval/            # Core Python DIP evaluation package
+│   └── synthetic_stress/    # Perturbed evaluation fixtures (gitignored)
+├── docs/                    # Wiki documentation and exported benchmark figures (docs/figures/)
+├── models/                  # Tracked RBF-SVM (.joblib), TinyOMRCNN (.pt), and training_metrics.json
+├── scripts/                 # Dataset download and automated benchmark runners
+├── src/omr_eval/            # Core Python DIP evaluation, ML baseline, and benchmarking package
 ├── tests/                   # Automated pytest unit and CLI integration tests
 ├── pyproject.toml           # Editable package configuration
 └── requirements.txt         # Pinned dependencies

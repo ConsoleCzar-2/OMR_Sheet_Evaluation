@@ -227,6 +227,8 @@ class DIPParamsConfig(BaseModel):
     delta_margin: float = Field(default=0.10, ge=0.0, le=0.6)
     delta_faint: float = Field(default=0.20, ge=0.0, le=0.6)
     enable_hybrid_refinement: bool = True
+    enable_lattice_recovery: bool = True
+    enable_registration: bool = True
     refinement_max_shift_ratio: float = Field(default=0.25, ge=0.0, le=0.6)
 
     @model_validator(mode="after")
